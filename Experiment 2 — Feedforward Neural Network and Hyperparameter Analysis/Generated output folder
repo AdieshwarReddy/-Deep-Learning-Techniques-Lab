@@ -1,0 +1,17 @@
+02_Feedforward_Neural_Network/
+├── README.md
+├── FeedforwardNeuralNetwork.py
+├── OUTPUT.md
+└── outputs/
+    ├── fashion_mnist_samples.png
+    ├── hyperparameter_results.csv
+    ├── training_histories.json
+    ├── best_model_results.json
+    ├── best_model.keras
+    ├── classification_report.txt
+    ├── confusion_matrix.png
+    ├── accuracy_comparison.png
+    ├── loss_comparison.png
+    ├── training_time_comparison.png
+    ├── best_model_learning_curves.png
+    └── sample_predictions.png
