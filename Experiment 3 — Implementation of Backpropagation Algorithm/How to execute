@@ -1,0 +1,12 @@
+oogle Colab
+Open Google Colab, create a notebook, paste the complete Python program and execute it. GPU acceleration is not necessary for this small NumPy implementation.
+Local execution
+pip install numpy pandas matplotlib
+
+cd 03_Backpropagation
+
+python Backpropagation.py
+
+
+Download generated outputs from Colab
+import shutilfrom google.colab import filesshutil.make_archive(    "experiment_03_outputs",    "zip",    "outputs")files.download("experiment_03_outputs.zip")
