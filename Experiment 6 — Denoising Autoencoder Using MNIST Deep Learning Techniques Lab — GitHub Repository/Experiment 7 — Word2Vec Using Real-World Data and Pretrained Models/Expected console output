@@ -1,0 +1,55 @@
+=================================================================
+WORD2VEC TRAINING USING TEXT8
+=================================================================
+
+Loading Text8 Dataset
+
+Dataset loading time: [Measured time]
+
+============================================================
+TRAINING: CBOW
+============================================================
+
+Vocabulary Size: [Calculated vocabulary size]
+Vector Dimensions: 100
+Corpus Words: [Calculated token count]
+Training Time: [Measured time]
+
+Most Similar Words: CBOW
+
+Words similar to 'king':
+
+[Word]: [Cosine similarity]
+[Word]: [Cosine similarity]
+[Word]: [Cosine similarity]
+[Word]: [Cosine similarity]
+[Word]: [Cosine similarity]
+
+Saved model: cbow
+
+============================================================
+TRAINING: Skip-Gram
+============================================================
+
+Vocabulary Size: [Calculated vocabulary size]
+Vector Dimensions: 100
+Corpus Words: [Calculated token count]
+Training Time: [Measured time]
+
+Saved model: skip_gram
+
+Semantic Similarity Results
+
+[Similarity comparison table]
+
+Model Comparison
+
+[Accuracy, coverage and training time]
+
+Shared Analogy Comparison
+
+[Accuracy on common covered questions]
+
+=================================================================
+EXPERIMENT 7A COMPLETED
+=================================================================
