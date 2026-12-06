@@ -1,0 +1,241 @@
+## Experiment 4: Gradient Descent Algorithms
+
+**Q1. What is gradient descent?**
+
+Ans: Gradient descent is an iterative optimization algorithm that minimizes a loss function by updating parameters in the opposite direction of their gradients.
+
+**Q2. What is the objective of gradient descent?**
+
+Ans: To find parameter values that minimize an objective or loss function.
+
+**Q3. What is a gradient?**
+
+Ans: A vector containing the partial derivatives of a function with respect to its parameters.
+
+**Q4. What is the gradient descent update equation?**
+
+Ans: New parameter = Old parameter - Learning rate multiplied by gradient.
+
+**Q5. Why is the gradient subtracted?**
+
+Ans: Because the negative gradient points toward the direction of steepest local decrease.
+
+**Q6. What are the main types of gradient descent?**
+
+Ans: Batch Gradient Descent, Stochastic Gradient Descent and Mini-Batch Gradient Descent.
+
+**Q7. What is Batch Gradient Descent?**
+
+Ans: An optimization method that calculates each gradient update using the entire training dataset.
+
+**Q8. What is Stochastic Gradient Descent?**
+
+Ans: An optimization method that calculates each gradient update using one training sample in its classical form.
+
+**Q9. What is Mini-Batch Gradient Descent?**
+
+Ans: An optimization method that calculates each gradient update using a small group of training samples.
+
+**Q10. Which gradient descent method is commonly used in deep learning?**
+
+Ans: Mini-Batch Gradient Descent and its adaptive variants.
+
+**Q11. What is the advantage of Batch Gradient Descent?**
+
+Ans: It calculates gradients using all training samples, providing stable gradient estimates.
+
+**Q12. What is the disadvantage of Batch Gradient Descent?**
+
+Ans: Each update can be computationally expensive for large datasets.
+
+**Q13. What is the advantage of Stochastic Gradient Descent?**
+
+Ans: It performs frequent parameter updates and can support online learning.
+
+**Q14. What is the disadvantage of Stochastic Gradient Descent?**
+
+Ans: Its gradient estimates can be noisy and may cause fluctuations during training.
+
+**Q15. What is the advantage of Mini-Batch Gradient Descent?**
+
+Ans: It balances computational efficiency, gradient stability and update frequency.
+
+**Q16. What is the learning rate?**
+
+Ans: A hyperparameter that controls the magnitude of parameter updates.
+
+**Q17. What happens when the learning rate is too high?**
+
+Ans: Optimization may overshoot useful parameter values or become unstable.
+
+**Q18. What happens when the learning rate is too low?**
+
+Ans: Optimization may converge slowly.
+
+**Q19. What is an epoch?**
+
+Ans: One complete pass through the training dataset.
+
+**Q20. What is batch size?**
+
+Ans: The number of training samples used to calculate a typical parameter update.
+
+**Q21. What is an iteration?**
+
+Ans: In this experiment, an iteration refers to one parameter update.
+
+**Q22. What is the difference between an epoch and an iteration?**
+
+Ans: An epoch processes the entire training dataset, while an iteration performs one parameter update.
+
+**Q23. Which dataset is used in this experiment?**
+
+Ans: A synthetic life insurance purchase dataset.
+
+**Q24. What is the independent variable?**
+
+Ans: Age.
+
+**Q25. What is the dependent variable?**
+
+Ans: Insurance purchase status.
+
+**Q26. How many samples are present in the dataset?**
+
+Ans: Forty samples.
+
+**Q27. How many training samples are used?**
+
+Ans: Thirty-two samples.
+
+**Q28. How many testing samples are used?**
+
+Ans: Eight samples.
+
+**Q29. What is logistic regression?**
+
+Ans: A supervised learning algorithm that models class probabilities and is commonly used for classification.
+
+**Q30. Is logistic regression a classification algorithm?**
+
+Ans: Yes, despite its name, logistic regression is commonly used for classification.
+
+**Q31. Which activation function is used in binary logistic regression?**
+
+Ans: Sigmoid.
+
+**Q32. What is the sigmoid formula?**
+
+Ans: sigmoid(z) = 1 / (1 + exp(-z)).
+
+**Q33. What is the output range of sigmoid?**
+
+Ans: Between zero and one for finite real inputs.
+
+**Q34. What is the linear prediction equation?**
+
+Ans: z = w*x + b.
+
+**Q35. What is the classification threshold used?**
+
+Ans: 0.5.
+
+**Q36. Which loss function is used?**
+
+Ans: Binary Crossentropy.
+
+**Q37. What is Binary Crossentropy?**
+
+Ans: A loss function that measures the discrepancy between actual binary labels and predicted probabilities.
+
+**Q38. What is the weight gradient for single-feature logistic regression?**
+
+Ans: The mean of (predicted probability - actual label) multiplied by the input feature.
+
+**Q39. What is the bias gradient?**
+
+Ans: The mean of predicted probability minus actual label.
+
+**Q40. What are the initial weight and bias values?**
+
+Ans: Both are initialized to zero.
+
+**Q41. What is the initial predicted probability?**
+
+Ans: 0.5, because the initial logit is zero.
+
+**Q42. What is the initial Binary Crossentropy loss?**
+
+Ans: Approximately 0.693147.
+
+**Q43. What learning rate is used in this experiment?**
+
+Ans: 0.05.
+
+**Q44. How many epochs are used?**
+
+Ans: Five hundred epochs.
+
+**Q45. What mini-batch size is used?**
+
+Ans: Eight samples.
+
+**Q46. How many updates does Batch Gradient Descent perform per epoch?**
+
+Ans: One update.
+
+**Q47. How many updates does Stochastic Gradient Descent perform per epoch?**
+
+Ans: Thirty-two updates.
+
+**Q48. How many updates does Mini-Batch Gradient Descent perform per epoch?**
+
+Ans: Four updates.
+
+**Q49. How many total Batch Gradient Descent updates are performed?**
+
+Ans: Five hundred updates.
+
+**Q50. How many total Stochastic Gradient Descent updates are performed?**
+
+Ans: Sixteen thousand updates.
+
+**Q51. How many total Mini-Batch Gradient Descent updates are performed?**
+
+Ans: Two thousand updates.
+
+**Q52. Why is feature standardization used?**
+
+Ans: It places features on a consistent numerical scale and can improve optimization behavior.
+
+**Q53. What is StandardScaler?**
+
+Ans: A preprocessing tool that typically subtracts the training feature mean and divides by its standard deviation.
+
+**Q54. Why should StandardScaler be fitted only on training data?**
+
+Ans: To prevent information from the testing dataset from influencing model training.
+
+**Q55. Why are samples shuffled during SGD and Mini-Batch GD?**
+
+Ans: To reduce dependence on the original sample order and vary the gradient estimates across epochs.
+
+**Q56. What is convergence?**
+
+Ans: A condition in which optimization approaches a stable solution or the objective stops improving substantially.
+
+**Q57. Is the logistic regression loss function convex?**
+
+Ans: Standard Binary Crossentropy logistic regression is convex with respect to its linear weights and bias.
+
+**Q58. Does equal training epochs mean equal parameter updates?**
+
+Ans: No. Different gradient descent methods perform different numbers of updates per epoch.
+
+**Q59. Which gradient descent algorithm is always the fastest?**
+
+Ans: No algorithm is universally fastest. Performance depends on dataset size, implementation, hardware and optimization settings.
+
+**Q60. What is the main objective of this experiment?**
+
+Ans: To implement and compare Batch, Stochastic and Mini-Batch Gradient Descent using logistic regression for life insurance purchase prediction.
