@@ -1,0 +1,32 @@
+Step 1: Install dependencies
+pip install gensim numpy pandas matplotlib scikit-learn
+
+
+Step 2: Navigate to the experiment folder
+cd 07_Word2Vec
+
+
+Step 3: Train CBOW and Skip-Gram
+python Word2VecTraining.py
+
+
+Step 4: Evaluate pretrained Word2Vec
+python PretrainedWord2Vec.py
+
+
+Step 5: Optional — Load complete pretrained model
+python PretrainedWord2Vec.py --full
+
+
+Important resource requirements:
+Dataset or model	Approximate size
+Text8 compressed download	31 MB
+Google News compressed download	1.66 GB
+Full Google News raw float32 vectors	3.6 GB
+200,000 raw float32 vectors	240 MB
+
+Actual memory consumption is higher because of vocabulary indexes and other overhead.
+
+The default vocabulary limit reduces loading memory, but the complete compressed Google News model still needs to be downloaded.
+
+Google Colab with sufficient RAM and storage is recommended. A GPU is not necessary for standard Gensim Word2Vec training.
