@@ -1,0 +1,241 @@
+## Experiment 2: Feedforward Neural Network and Hyperparameter Analysis
+
+**Q1. What is a feedforward neural network?**
+
+Ans: A neural network in which information flows from the input layer through hidden layers to the output layer without recurrent connections.
+
+**Q2. Why is it called a feedforward network?**
+
+Ans: Because information moves forward through the network architecture during prediction.
+
+**Q3. What is a multilayer perceptron?**
+
+Ans: A feedforward neural network containing one or more hidden layers of interconnected neurons.
+
+**Q4. What are the main layers of a neural network?**
+
+Ans: Input layer, hidden layers and output layer.
+
+**Q5. What is an artificial neuron?**
+
+Ans: A computational unit that calculates a weighted sum of inputs and applies an activation function.
+
+**Q6. What is forward propagation?**
+
+Ans: The process of passing inputs through network layers to generate predictions.
+
+**Q7. What is backpropagation?**
+
+Ans: The process of calculating loss gradients with respect to network parameters using the chain rule.
+
+**Q8. What is a model parameter?**
+
+Ans: A value learned during training, such as a weight or bias.
+
+**Q9. What is a hyperparameter?**
+
+Ans: A configuration value selected to control model architecture or training.
+
+**Q10. Give examples of hyperparameters.**
+
+Ans: Learning rate, batch size, epochs, optimizer, activation function and number of hidden neurons.
+
+**Q11. What is the difference between parameters and hyperparameters?**
+
+Ans: Parameters are learned from data, while hyperparameters configure the learning process.
+
+**Q12. Which dataset is used in this experiment?**
+
+Ans: Fashion-MNIST.
+
+**Q13. What is Fashion-MNIST?**
+
+Ans: A dataset containing grayscale images of clothing and fashion products belonging to ten classes.
+
+**Q14. How many images are available in Fashion-MNIST?**
+
+Ans: 70,000 images.
+
+**Q15. What are the dimensions of Fashion-MNIST images?**
+
+Ans: 28 by 28 pixels.
+
+**Q16. How many classes are available in Fashion-MNIST?**
+
+Ans: Ten classes.
+
+**Q17. Why is normalization required?**
+
+Ans: It provides a consistent numerical scale and can improve optimization stability.
+
+**Q18. How are the images normalized?**
+
+Ans: By converting pixel values to float32 and dividing them by 255.
+
+**Q19. What is stratified sampling?**
+
+Ans: A sampling technique that approximately preserves class proportions across dataset subsets.
+
+**Q20. How many training samples are used?**
+
+Ans: 50,000 samples.
+
+**Q21. How many validation samples are used?**
+
+Ans: 10,000 samples.
+
+**Q22. How many testing samples are used?**
+
+Ans: 10,000 samples.
+
+**Q23. Why is a Flatten layer used?**
+
+Ans: To convert each two-dimensional image into a one-dimensional feature vector.
+
+**Q24. How many features are produced after flattening?**
+
+Ans: 784 features.
+
+**Q25. What is the baseline network architecture?**
+
+Ans: A Flatten layer, two hidden Dense layers containing 128 and 64 neurons, and a ten-neuron output layer.
+
+**Q26. How many trainable parameters are present in the baseline model?**
+
+Ans: 109,386 parameters.
+
+**Q27. How are Dense layer parameters calculated?**
+
+Ans: Parameters = input units multiplied by output units, plus output units for biases.
+
+**Q28. What is an activation function?**
+
+Ans: A mathematical function applied to a neuron's weighted input.
+
+**Q29. Why are nonlinear activation functions required?**
+
+Ans: They enable neural networks to learn complex nonlinear relationships.
+
+**Q30. What is ReLU?**
+
+Ans: Rectified Linear Unit, defined as max(0, x).
+
+**Q31. What is the sigmoid activation function?**
+
+Ans: A nonlinear function defined as 1 / (1 + exp(-x)).
+
+**Q32. What is the output range of sigmoid?**
+
+Ans: Between zero and one for finite inputs.
+
+**Q33. What is the output range of Tanh?**
+
+Ans: Between minus one and one for finite inputs.
+
+**Q34. What is Softmax?**
+
+Ans: A function that converts logits into a probability distribution across multiple classes.
+
+**Q35. Why is Softmax used in the output layer?**
+
+Ans: Because Fashion-MNIST is a mutually exclusive multiclass classification problem.
+
+**Q36. What is the learning rate?**
+
+Ans: A hyperparameter controlling the magnitude of parameter updates.
+
+**Q37. What happens if the learning rate is too high?**
+
+Ans: Optimization may become unstable or overshoot useful parameter values.
+
+**Q38. What happens if the learning rate is too low?**
+
+Ans: Training may converge very slowly.
+
+**Q39. What is batch size?**
+
+Ans: The number of samples processed before a typical parameter update.
+
+**Q40. What is an epoch?**
+
+Ans: One complete pass through the training dataset.
+
+**Q41. What is an optimizer?**
+
+Ans: An algorithm that updates trainable parameters to minimize the loss function.
+
+**Q42. What is Adam?**
+
+Ans: Adaptive Moment Estimation, an optimizer using estimates of the first and second moments of gradients.
+
+**Q43. What is SGD?**
+
+Ans: Stochastic Gradient Descent, an optimization method that updates parameters using gradients estimated from individual samples or batches.
+
+**Q44. What is RMSprop?**
+
+Ans: An adaptive optimization algorithm that scales updates using a moving average of squared gradients.
+
+**Q45. What is dropout?**
+
+Ans: A regularization technique that randomly deactivates a fraction of neuron outputs during training.
+
+**Q46. What dropout rate is tested in this experiment?**
+
+Ans: 0.3, corresponding to a 30 percent dropout probability.
+
+**Q47. What is overfitting?**
+
+Ans: A condition in which a model learns training-specific patterns that do not generalize well to unseen data.
+
+**Q48. What is underfitting?**
+
+Ans: A condition in which a model fails to learn sufficient patterns from the training data.
+
+**Q49. What is the vanishing gradient problem?**
+
+Ans: A problem in which gradients become very small during backpropagation, slowing learning in earlier layers.
+
+**Q50. Which loss function is used?**
+
+Ans: Sparse Categorical Crossentropy.
+
+**Q51. Why is Sparse Categorical Crossentropy used?**
+
+Ans: Because the target classes are represented using integer labels rather than one-hot encoded vectors.
+
+**Q52. What is accuracy?**
+
+Ans: The proportion of correctly classified samples.
+
+**Q53. What is precision?**
+
+Ans: The proportion of predicted positive samples that are actually positive.
+
+**Q54. What is recall?**
+
+Ans: The proportion of actual positive samples that are correctly identified.
+
+**Q55. What is the F1-score?**
+
+Ans: The harmonic mean of precision and recall.
+
+**Q56. What is a confusion matrix?**
+
+Ans: A matrix comparing actual class labels with predicted class labels.
+
+**Q57. How many hyperparameter configurations are tested?**
+
+Ans: Twelve configurations.
+
+**Q58. How is the best model selected?**
+
+Ans: By selecting the configuration with the highest final validation accuracy.
+
+**Q59. Why is the test dataset evaluated only after model selection?**
+
+Ans: To preserve an independent estimate of the selected model's generalization performance.
+
+**Q60. What is the main objective of this experiment?**
+
+Ans: To implement a feedforward neural network and understand how different hyperparameters influence classification performance.
