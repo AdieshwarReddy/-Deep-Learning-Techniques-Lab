@@ -1,0 +1,241 @@
+## Experiment 5: Singular Value Decomposition
+
+**Q1. What is dimensionality reduction?**
+
+Ans: Dimensionality reduction is the process of reducing the number of features while preserving useful information in a dataset.
+
+**Q2. What is the full form of SVD?**
+
+Ans: Singular Value Decomposition.
+
+**Q3. What is Singular Value Decomposition?**
+
+Ans: SVD is a matrix factorization technique that decomposes a matrix into left singular vectors, singular values and right singular vectors.
+
+**Q4. What is the mathematical representation of SVD?**
+
+Ans: A = U * S * V.T.
+
+**Q5. What does U represent in SVD?**
+
+Ans: The matrix containing left singular vectors.
+
+**Q6. What does S represent in SVD?**
+
+Ans: A diagonal or rectangular diagonal matrix containing nonnegative singular values.
+
+**Q7. What does V represent in SVD?**
+
+Ans: The matrix containing right singular vectors.
+
+**Q8. What are singular values?**
+
+Ans: Nonnegative values that describe the magnitude of the corresponding singular directions of a matrix.
+
+**Q9. Can singular values be negative?**
+
+Ans: No. Singular values are nonnegative.
+
+**Q10. How are singular values generally arranged?**
+
+Ans: In descending order.
+
+**Q11. What is Truncated SVD?**
+
+Ans: A dimensionality reduction technique that retains only a specified number of leading singular components.
+
+**Q12. Why is Truncated SVD used?**
+
+Ans: To obtain a lower-dimensional representation and reduce computational or storage requirements.
+
+**Q13. What is matrix rank?**
+
+Ans: The number of linearly independent rows or columns of a matrix.
+
+**Q14. What is the relationship between matrix rank and singular values?**
+
+Ans: The exact rank equals the number of nonzero singular values.
+
+**Q15. What is a low-rank approximation?**
+
+Ans: An approximation of a matrix using fewer singular components than its original rank.
+
+**Q16. What is feature extraction?**
+
+Ans: The process of creating new features from existing input features.
+
+**Q17. Is SVD feature selection or feature extraction?**
+
+Ans: It is a feature extraction technique because it creates transformed components.
+
+**Q18. What is the difference between feature selection and feature extraction?**
+
+Ans: Feature selection retains existing features, while feature extraction creates new representations.
+
+**Q19. What is PCA?**
+
+Ans: Principal Component Analysis is a dimensionality reduction technique that identifies directions of maximum variance in centered data.
+
+**Q20. What is the difference between PCA and Truncated SVD?**
+
+Ans: PCA centers the input data, whereas Truncated SVD does not automatically center it.
+
+**Q21. Can SVD be applied to rectangular matrices?**
+
+Ans: Yes. SVD can be applied to both square and rectangular matrices.
+
+**Q22. Which dataset is used in this experiment?**
+
+Ans: The Breast Cancer Wisconsin Diagnostic Dataset.
+
+**Q23. How many samples are present in the dataset?**
+
+Ans: 569 samples.
+
+**Q24. How many original features are present?**
+
+Ans: 30 numerical features.
+
+**Q25. How many target classes are present?**
+
+Ans: Two classes.
+
+**Q26. What are the target classes?**
+
+Ans: Malignant and benign.
+
+**Q27. How many training samples are used?**
+
+Ans: 455 samples.
+
+**Q28. How many testing samples are used?**
+
+Ans: 114 samples.
+
+**Q29. Which library provides the dataset?**
+
+Ans: Scikit-learn.
+
+**Q30. Which Python class implements Truncated SVD?**
+
+Ans: sklearn.decomposition.TruncatedSVD.
+
+**Q31. Why is feature standardization performed?**
+
+Ans: To reduce the influence of differences in feature measurement scales.
+
+**Q32. What is StandardScaler?**
+
+Ans: A preprocessing tool that typically transforms features to zero mean and unit variance using training statistics.
+
+**Q33. Why should the scaler be fitted only on training data?**
+
+Ans: To prevent data leakage from validation and testing datasets.
+
+**Q34. What is data leakage?**
+
+Ans: The unintended use of information during training that would not be available when making predictions on unseen data.
+
+**Q35. Which classification algorithm is used?**
+
+Ans: Logistic Regression.
+
+**Q36. What is Logistic Regression?**
+
+Ans: A supervised learning algorithm that models class probabilities and is commonly used for classification.
+
+**Q37. Which activation function is associated with binary Logistic Regression?**
+
+Ans: The sigmoid function.
+
+**Q38. What is a machine learning pipeline?**
+
+Ans: A sequence of preprocessing, transformation and modeling operations combined into a single workflow.
+
+**Q39. What is the pipeline used in this experiment?**
+
+Ans: StandardScaler, Truncated SVD and Logistic Regression.
+
+**Q40. What is cross-validation?**
+
+Ans: A model evaluation technique that repeatedly divides data into training and validation subsets.
+
+**Q41. What is stratified cross-validation?**
+
+Ans: Cross-validation that preserves class proportions as closely as possible in each fold.
+
+**Q42. How many cross-validation folds are used?**
+
+Ans: Five folds.
+
+**Q43. How many repetitions are used?**
+
+Ans: Three repetitions.
+
+**Q44. How many accuracy scores are obtained for each configuration?**
+
+Ans: Fifteen accuracy scores.
+
+**Q45. What is classification accuracy?**
+
+Ans: The proportion of correctly classified samples among all evaluated samples.
+
+**Q46. What is mean cross-validation accuracy?**
+
+Ans: The average accuracy obtained across all cross-validation splits.
+
+**Q47. What does the standard deviation of accuracy indicate?**
+
+Ans: The variation of accuracy scores around their mean.
+
+**Q48. What is a box-and-whisker plot?**
+
+Ans: A statistical visualization showing quartiles, median, whiskers and potential outliers.
+
+**Q49. What is the interquartile range?**
+
+Ans: The difference between the third quartile and the first quartile.
+
+**Q50. What does the median represent?**
+
+Ans: The middle value of an ordered distribution, corresponding to the 50th percentile.
+
+**Q51. What is explained variance ratio?**
+
+Ans: The proportion of total feature variance represented by a transformed component.
+
+**Q52. Does higher explained variance always produce higher classification accuracy?**
+
+Ans: No. High-variance components may not contain the most useful information for classification.
+
+**Q53. How many SVD components were selected in the reference experiment?**
+
+Ans: Ten components.
+
+**Q54. What was the feature reduction percentage?**
+
+Ans: Approximately 66.67 percent.
+
+**Q55. What was the best mean cross-validation accuracy?**
+
+Ans: Approximately 97.8022 percent in the reference experiment.
+
+**Q56. What was the independent testing accuracy of the selected SVD model?**
+
+Ans: Approximately 97.3684 percent in the reference experiment.
+
+**Q57. What is a confusion matrix?**
+
+Ans: A table showing the counts of actual and predicted classes.
+
+**Q58. Does dimensionality reduction always improve classification accuracy?**
+
+Ans: No. It can improve, preserve or reduce accuracy depending on the information retained.
+
+**Q59. What are the major applications of SVD?**
+
+Ans: Image compression, recommendation systems, dimensionality reduction, information retrieval and natural language processing.
+
+**Q60. What is the main objective of this experiment?**
+
+Ans: To implement SVD for dimensionality reduction, compare classification accuracy across different component counts and visualize accuracy distributions using box-and-whisker plots.
