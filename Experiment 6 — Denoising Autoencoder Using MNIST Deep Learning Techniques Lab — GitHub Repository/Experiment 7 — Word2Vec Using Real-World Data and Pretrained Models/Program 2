@@ -1,0 +1,49 @@
+=================================================================
+PRETRAINED GOOGLE NEWS WORD2VEC
+=================================================================
+
+Pretrained Model: word2vec-google-news-300
+
+Vocabulary Loading Limit: 200000
+
+Vocabulary Size: 200000
+Vector Dimensions: 300
+
+Download or Cache Access Time: [Measured time]
+Vector Loading Time: [Measured time]
+
+Word Embedding Example
+
+Word: king
+Vector Shape: (300,)
+
+First 10 Vector Values:
+
+[Actual embedding values]
+
+Word Analogy Example
+
+king - man + woman
+
+[Predicted words and similarity scores]
+
+Out-of-Vocabulary Example
+
+'unseenwordexample123' is not available
+in the loaded vocabulary.
+
+Loading Local Model: CBOW
+
+Loading Local Model: Skip-Gram
+
+Model Comparison
+
+[Model accuracy and vocabulary coverage]
+
+Shared Analogy Accuracy
+
+[Accuracy on common covered questions]
+
+=================================================================
+EXPERIMENT 7B COMPLETED
+=================================================================
