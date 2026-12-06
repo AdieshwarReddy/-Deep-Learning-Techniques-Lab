@@ -1,0 +1,611 @@
+"""
+Experiment 7B: Pretrained Word2Vec
+
+Evaluate pretrained Google News word vectors
+and compare them with locally trained models.
+"""
+
+import argparse
+import time
+import json
+
+import pandas as pd
+import matplotlib.pyplot as plt
+
+import gensim.downloader as api
+
+from gensim.models import KeyedVectors
+
+from Word2VecTraining import (
+
+    OUTPUT_DIR,
+
+    evaluate_similarity,
+
+    find_similar_words,
+
+    evaluate_analogies,
+
+    analogy_metrics,
+
+    shared_question_comparison,
+
+    visualize_embeddings
+
+)
+
+
+# 1. Configuration
+
+MODEL_NAME = "word2vec-google-news-300"
+
+DEFAULT_LIMIT = 200000
+
+
+# 2. Load pretrained model
+
+def load_pretrained_model(limit):
+
+    print("\nPretrained Model:", MODEL_NAME)
+
+    print("Vocabulary Loading Limit:", limit)
+
+    print(
+        "The first download requires substantial "
+        "disk space and internet bandwidth."
+    )
+
+    # Download model file separately
+
+    download_start = time.perf_counter()
+
+    model_path = api.load(
+
+        MODEL_NAME,
+
+        return_path=True
+
+    )
+
+    download_time = (
+
+        time.perf_counter() - download_start
+
+    )
+
+    # Load word vectors
+
+    load_start = time.perf_counter()
+
+    vectors = KeyedVectors.load_word2vec_format(
+
+        model_path,
+
+        binary=True,
+
+        limit=limit
+
+    )
+
+    loading_time = (
+
+        time.perf_counter() - load_start
+
+    )
+
+    print("Vocabulary Size:", len(vectors))
+
+    print("Vector Dimensions:", vectors.vector_size)
+
+    print(
+
+        "Download or Cache Access Time:",
+
+        f"{download_time:.2f} seconds"
+
+    )
+
+    print(
+
+        "Vector Loading Time:",
+
+        f"{loading_time:.2f} seconds"
+
+    )
+
+    return vectors, download_time, loading_time
+
+
+# 3. Display word embedding
+
+def display_word_vector(vectors, word):
+
+    print("\nWord Embedding Example")
+
+    if word not in vectors:
+
+        print(f"'{word}' is not in vocabulary.")
+
+        return
+
+    vector = vectors[word]
+
+    print("Word:", word)
+
+    print("Vector Shape:", vector.shape)
+
+    print("First 10 Vector Values:")
+
+    print(vector[:10])
+
+
+# 4. Demonstrate word analogy
+
+def demonstrate_analogy(vectors):
+
+    print("\nWord Analogy Example")
+
+    print("king - man + woman")
+
+    required_words = [
+
+        "king",
+        "man",
+        "woman"
+
+    ]
+
+    if not all(
+
+        word in vectors
+
+        for word in required_words
+
+    ):
+
+        print("Required words are unavailable.")
+
+        return
+
+    results = vectors.most_similar(
+
+        positive=["king", "woman"],
+
+        negative=["man"],
+
+        topn=5
+
+    )
+
+    for word, similarity in results:
+
+        print(f"{word}: {similarity:.4f}")
+
+
+# 5. Handle out-of-vocabulary words
+
+def demonstrate_oov(vectors):
+
+    word = "unseenwordexample123"
+
+    print("\nOut-of-Vocabulary Example")
+
+    if word in vectors:
+
+        print(vectors[word])
+
+    else:
+
+        print(
+
+            f"'{word}' is not available "
+
+            "in the loaded vocabulary."
+
+        )
+
+
+# 6. Load locally trained embeddings
+
+def load_local_models():
+
+    model_paths = {
+
+        "CBOW": OUTPUT_DIR / "cbow.kv",
+
+        "Skip-Gram": OUTPUT_DIR / "skip_gram.kv"
+
+    }
+
+    models = {}
+
+    for name, path in model_paths.items():
+
+        if path.exists():
+
+            print("\nLoading Local Model:", name)
+
+            models[name] = KeyedVectors.load(
+
+                str(path),
+
+                mmap="r"
+
+            )
+
+        else:
+
+            print(
+
+                f"\n{name} model not found. "
+
+                "Run Word2VecTraining.py first."
+
+            )
+
+    return models
+
+
+# 7. Main program
+
+def main():
+
+    parser = argparse.ArgumentParser(
+
+        description="Evaluate pretrained Word2Vec."
+
+    )
+
+    parser.add_argument(
+
+        "--limit",
+
+        type=int,
+
+        default=DEFAULT_LIMIT,
+
+        help="Maximum vocabulary entries to load."
+
+    )
+
+    parser.add_argument(
+
+        "--full",
+
+        action="store_true",
+
+        help="Load the complete pretrained model."
+
+    )
+
+    args = parser.parse_args()
+
+    if args.limit <= 0:
+
+        parser.error("--limit must be positive.")
+
+    limit = None if args.full else args.limit
+
+    print("=" * 65)
+
+    print("PRETRAINED GOOGLE NEWS WORD2VEC")
+
+    print("=" * 65)
+
+    pretrained, download_time, loading_time = (
+
+        load_pretrained_model(limit)
+
+    )
+
+    pretrained_name = "Google News Word2Vec"
+
+    display_word_vector(pretrained, "king")
+
+    demonstrate_analogy(pretrained)
+
+    demonstrate_oov(pretrained)
+
+
+    # 8. Evaluate pretrained embeddings
+
+    pretrained_similarity = evaluate_similarity(
+
+        pretrained,
+
+        pretrained_name
+
+    )
+
+    pretrained_similar_words = find_similar_words(
+
+        pretrained,
+
+        pretrained_name
+
+    )
+
+    pretrained_analogies = evaluate_analogies(
+
+        pretrained,
+
+        pretrained_name
+
+    )
+
+    pretrained_metrics = analogy_metrics(
+
+        pretrained_analogies
+
+    )
+
+    visualize_embeddings(
+
+        pretrained,
+
+        pretrained_name
+
+    )
+
+
+    # 9. Save pretrained results
+
+    pd.DataFrame(pretrained_similarity).to_csv(
+
+        OUTPUT_DIR / "pretrained_similarity.csv",
+
+        index=False
+
+    )
+
+    pd.DataFrame(pretrained_similar_words).to_csv(
+
+        OUTPUT_DIR / "pretrained_similar_words.csv",
+
+        index=False
+
+    )
+
+    pd.DataFrame(pretrained_analogies).to_csv(
+
+        OUTPUT_DIR / "pretrained_analogies.csv",
+
+        index=False
+
+    )
+
+
+    # 10. Compare all available models
+
+    local_models = load_local_models()
+
+    models = {
+
+        **local_models,
+
+        pretrained_name: pretrained
+
+    }
+
+    comparison_results = []
+
+    all_analogy_results = []
+
+    all_similarity_results = []
+
+    for name, vectors in models.items():
+
+        analogy_results = evaluate_analogies(
+
+            vectors,
+
+            name
+
+        )
+
+        metrics = analogy_metrics(
+
+            analogy_results
+
+        )
+
+        all_analogy_results.extend(
+
+            analogy_results
+
+        )
+
+        all_similarity_results.extend(
+
+            evaluate_similarity(vectors, name)
+
+        )
+
+        comparison_results.append({
+
+            "Model": name,
+
+            "Vocabulary_Size": len(vectors),
+
+            "Vector_Size": vectors.vector_size,
+
+            **metrics
+
+        })
+
+
+    # 11. Save comparison reports
+
+    comparison_df = pd.DataFrame(
+
+        comparison_results
+
+    )
+
+    comparison_df.to_csv(
+
+        OUTPUT_DIR / "pretrained_model_comparison.csv",
+
+        index=False
+
+    )
+
+    pd.DataFrame(all_analogy_results).to_csv(
+
+        OUTPUT_DIR / "all_model_analogies.csv",
+
+        index=False
+
+    )
+
+    pd.DataFrame(all_similarity_results).to_csv(
+
+        OUTPUT_DIR / "all_model_similarity.csv",
+
+        index=False
+
+    )
+
+    shared_df = pd.DataFrame(
+
+        shared_question_comparison(
+            all_analogy_results
+        )
+
+    )
+
+    shared_df.to_csv(
+
+        OUTPUT_DIR / "all_model_shared_accuracy.csv",
+
+        index=False
+
+    )
+
+
+    # 12. Compare analogy accuracy
+
+    plt.figure(figsize=(10, 5))
+
+    plt.bar(
+
+        shared_df["Model"],
+
+        pd.to_numeric(
+            shared_df["Shared_Accuracy"],
+            errors="coerce"
+        ) * 100
+
+    )
+
+    plt.ylabel("Shared Analogy Accuracy (%)")
+
+    plt.ylim(0, 105)
+
+    plt.title("Word2Vec Model Accuracy Comparison")
+
+    plt.xticks(rotation=15)
+
+    plt.tight_layout()
+
+    plt.savefig(
+
+        OUTPUT_DIR / "pretrained_accuracy_comparison.png",
+
+        dpi=150
+
+    )
+
+    plt.close()
+
+
+    # 13. Compare vocabulary coverage
+
+    plt.figure(figsize=(10, 5))
+
+    plt.bar(
+
+        comparison_df["Model"],
+
+        comparison_df["Vocabulary_Coverage"] * 100
+
+    )
+
+    plt.ylabel("Analogy Question Coverage (%)")
+
+    plt.ylim(0, 105)
+
+    plt.title("Word2Vec Vocabulary Coverage")
+
+    plt.xticks(rotation=15)
+
+    plt.tight_layout()
+
+    plt.savefig(
+
+        OUTPUT_DIR / "vocabulary_coverage_comparison.png",
+
+        dpi=150
+
+    )
+
+    plt.close()
+
+
+    # 14. Save experiment summary
+
+    summary = {
+
+        "pretrained_model": MODEL_NAME,
+
+        "vocabulary_limit": limit,
+
+        "loaded_vocabulary_size": len(pretrained),
+
+        "vector_dimensions": pretrained.vector_size,
+
+        "download_or_cache_time_seconds": download_time,
+
+        "loading_time_seconds": loading_time,
+
+        "pretrained_metrics": pretrained_metrics,
+
+        "compared_models": list(models.keys())
+
+    }
+
+    with open(
+
+        OUTPUT_DIR / "pretrained_summary.json",
+
+        "w",
+
+        encoding="utf-8"
+
+    ) as file:
+
+        json.dump(summary, file, indent=4)
+
+
+    # 15. Display final results
+
+    print("\nModel Comparison")
+
+    print(comparison_df.to_string(index=False))
+
+    print("\nShared Analogy Accuracy")
+
+    print(shared_df.to_string(index=False))
+
+    print("\n" + "=" * 65)
+
+    print("EXPERIMENT 7B COMPLETED")
+
+    print("=" * 65)
+
+    print("Results saved in:", OUTPUT_DIR)
+
+
+if __name__ == "__main__":
+
+    main()
