@@ -1,0 +1,62 @@
+=================================================================
+DENOISING AUTOENCODER USING MNIST
+=================================================================
+
+Original Training Shape: (60000, 28, 28)
+Original Testing Shape: (10000, 28, 28)
+
+Training Samples: 54000
+Validation Samples: 6000
+Testing Samples: 10000
+
+Gaussian Noise Added Successfully
+
+Encoder Architecture
+[Encoder model summary]
+
+Decoder Architecture
+[Decoder model summary]
+
+Autoencoder Architecture
+
+Total params: 11,045
+Trainable params: 11,045
+Non-trainable params: 0
+
+Training Autoencoder
+
+Epoch 1/30
+[Training loss and validation loss]
+
+...
+
+Reconstructed Image Shape:
+(10000, 28, 28, 1)
+
+Reconstruction Quality Comparison
+
+Image_Type       MSE       MAE       PSNR_dB       SSIM
+Noisy            [Measured values]
+Reconstructed    [Measured values]
+
+MSE Improvement: [Measured percentage]
+
+Latent Representation Shape:
+(10, 7, 7, 4)
+
+=================================================================
+EXPERIMENT COMPLETED
+=================================================================
+
+Training Samples: 54000
+Validation Samples: 6000
+Testing Samples: 10000
+Epochs Completed: [Actual epochs]
+Trainable Parameters: 11045
+Original Input Values: 784
+Latent Representation Values: 196
+Representation Reduction: 75%
+
+MSE Improvement: [Measured percentage]
+
+Results saved in: outputs
