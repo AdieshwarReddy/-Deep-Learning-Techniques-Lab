@@ -1,0 +1,13 @@
+Install the required libraries:
+pip install tensorflow numpy pandas matplotlib
+
+
+Navigate to the experiment directory:
+cd 06_Denoising_Autoencoder
+
+
+Execute the program:
+python DenoisingAutoencoder.py
+
+
+You can also execute the program using Google Colab with a GPU runtime. The MNIST dataset is downloaded automatically when it is not already cached.
