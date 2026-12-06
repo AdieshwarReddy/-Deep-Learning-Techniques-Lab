@@ -1,0 +1,31 @@
+07_Word2Vec/
+├── README.md
+├── Word2VecTraining.py
+├── PretrainedWord2Vec.py
+├── OUTPUT.md
+└── outputs/
+    ├── cbow.model
+    ├── cbow.kv
+    ├── skip_gram.model
+    ├── skip_gram.kv
+    ├── cbow_embeddings.png
+    ├── skip_gram_embeddings.png
+    ├── word_similarity.csv
+    ├── similar_words.csv
+    ├── word_analogies.csv
+    ├── model_comparison.csv
+    ├── shared_analogy_comparison.csv
+    ├── training_time_comparison.png
+    ├── analogy_accuracy_comparison.png
+    ├── training_summary.json
+    ├── pretrained_similarity.csv
+    ├── pretrained_similar_words.csv
+    ├── pretrained_analogies.csv
+    ├── google_news_word2vec_embeddings.png
+    ├── pretrained_model_comparison.csv
+    ├── all_model_analogies.csv
+    ├── all_model_similarity.csv
+    ├── all_model_shared_accuracy.csv
+    ├── pretrained_accuracy_comparison.png
+    ├── vocabulary_coverage_comparison.png
+    └── pretrained_summary.json
