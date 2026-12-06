@@ -1,0 +1,18 @@
+Install dependencies
+pip install numpy pandas matplotlib scikit-learn
+
+
+Navigate to the experiment directory
+cd 04_Gradient_Descent
+
+
+Execute individual programs
+python BatchGradientDescent.py
+
+python StochasticGradientDescent.py
+
+python MiniBatchGradientDescent.py
+
+
+Execute complete comparison
+python CompareGradientDescent.py
