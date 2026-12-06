@@ -1,0 +1,77 @@
+=================================================================
+FEEDFORWARD NEURAL NETWORK
+HYPERPARAMETER ANALYSIS
+=================================================================
+
+Original Dataset Shapes:
+Training: (60000, 28, 28)
+Testing: (10000, 28, 28)
+
+Preprocessed Dataset Shapes:
+Training: (50000, 28, 28)
+Validation: (10000, 28, 28)
+Testing: (10000, 28, 28)
+
+Baseline Model Architecture:
+
+Layer                 Output Shape       Parameters
+---------------------------------------------------
+Flatten               (None, 784)                 0
+Dense                 (None, 128)            100480
+Dense                 (None, 64)               8256
+Dense                 (None, 10)                650
+---------------------------------------------------
+Total Parameters: 109386
+
+=================================================================
+EXPERIMENT: Baseline
+=================================================================
+
+Epoch 1/5
+...
+Epoch 5/5
+
+Training Accuracy: [Measured value]
+Validation Accuracy: [Measured value]
+Validation Loss: [Measured value]
+Training Time: [Measured seconds]
+
+=================================================================
+EXPERIMENT: Low Learning Rate
+=================================================================
+
+Epoch 1/5
+...
+Epoch 5/5
+
+...
+
+=================================================================
+HYPERPARAMETER COMPARISON
+=================================================================
+
+[Comparison table of all 12 configurations]
+
+=================================================================
+BEST MODEL CONFIGURATION
+=================================================================
+
+Best Experiment: [Selected configuration]
+Validation Accuracy: [Measured value]
+Test Accuracy: [Measured value]
+Test Loss: [Measured value]
+
+Classification Report:
+
+[Precision, Recall, F1-score and Support]
+
+=================================================================
+EXPERIMENT COMPLETED
+=================================================================
+
+Configurations Tested: 12
+Best Configuration: [Selected configuration]
+Best Validation Accuracy: [Measured value]
+Final Test Accuracy: [Measured value]
+
+Results saved in: outputs
