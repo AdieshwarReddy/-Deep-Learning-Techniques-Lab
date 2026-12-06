@@ -1,0 +1,14 @@
+03_Backpropagation/
+├── README.md
+├── Backpropagation.py
+├── OUTPUT.md
+└── outputs/
+    ├── training_loss.png
+    ├── learning_rate_comparison.png
+    ├── accuracy_comparison.png
+    ├── xor_predictions.png
+    ├── decision_boundary.png
+    ├── learning_rate_results.csv
+    ├── xor_predictions.csv
+    ├── trained_parameters.npz
+    └── gradient_check.txt
