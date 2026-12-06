@@ -1,0 +1,63 @@
+============================================================
+CPU VS GPU TRAINING PERFORMANCE
+============================================================
+
+TensorFlow Version: [Installed version]
+
+Available CPUs: [Detected CPU devices]
+Available GPUs: [Detected GPU devices]
+
+Original Dataset Shapes:
+Training: (60000, 28, 28)
+Testing: (10000, 28, 28)
+
+Preprocessed Dataset Shapes:
+Training: (50000, 28, 28)
+Validation: (10000, 28, 28)
+Testing: (10000, 28, 28)
+
+Model Architecture:
+
+Flatten          784
+Dense            512
+Dense            256
+Dense            10
+
+Total Parameters: 535818
+
+============================================================
+TRAINING ON CPU
+============================================================
+
+Epoch 1/5
+...
+Epoch 5/5
+
+Training Time: [Measured seconds]
+Test Accuracy: [Measured accuracy]
+Test Loss: [Measured loss]
+
+============================================================
+TRAINING ON GPU
+============================================================
+
+Epoch 1/5
+...
+Epoch 5/5
+
+Training Time: [Measured seconds]
+Test Accuracy: [Measured accuracy]
+Test Loss: [Measured loss]
+
+============================================================
+PERFORMANCE COMPARISON
+============================================================
+
+GPU Speedup: [Calculated speedup]
+Training Time Reduction: [Calculated percentage]
+
+============================================================
+EXPERIMENT COMPLETED
+============================================================
+
+Results saved in: outputs
