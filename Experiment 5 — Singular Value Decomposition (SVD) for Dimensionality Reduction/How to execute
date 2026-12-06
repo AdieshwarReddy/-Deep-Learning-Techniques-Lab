@@ -1,0 +1,13 @@
+Install the required libraries:
+pip install numpy pandas matplotlib scikit-learn
+
+
+Navigate to the experiment folder:
+cd 05_SVD_Dimensionality_Reduction
+
+
+Execute the program:
+python SVDDimensionalityReduction.py
+
+
+For Google Colab, paste the complete Python program into a notebook and execute it. The dataset is provided by Scikit-learn, so manual dataset uploading is unnecessary.
