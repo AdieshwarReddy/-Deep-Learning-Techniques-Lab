@@ -1,0 +1,241 @@
+## Experiment 3: Backpropagation Algorithm
+
+**Q1. What is backpropagation?**
+
+Ans: Backpropagation is an algorithm used to calculate the gradients of a neural network's loss function with respect to its trainable parameters.
+
+**Q2. What is the full form of backpropagation?**
+
+Ans: Backward propagation of errors.
+
+**Q3. Why is backpropagation required?**
+
+Ans: It efficiently calculates the gradients needed to train multilayer neural networks.
+
+**Q4. Which mathematical rule is used in backpropagation?**
+
+Ans: The chain rule of differentiation.
+
+**Q5. What is forward propagation?**
+
+Ans: The process of passing input data through network layers to generate predictions.
+
+**Q6. What is backward propagation?**
+
+Ans: The process of propagating loss gradients from the output layer toward earlier layers.
+
+**Q7. What is the difference between forward and backward propagation?**
+
+Ans: Forward propagation calculates predictions, while backward propagation calculates gradients.
+
+**Q8. What is a gradient?**
+
+Ans: A vector containing partial derivatives of a function with respect to its parameters.
+
+**Q9. What is gradient descent?**
+
+Ans: An optimization algorithm that updates parameters in the opposite direction of their loss gradients.
+
+**Q10. What is the difference between backpropagation and gradient descent?**
+
+Ans: Backpropagation calculates gradients, while gradient descent uses those gradients to update parameters.
+
+**Q11. What is a loss function?**
+
+Ans: A mathematical function that measures the discrepancy between predictions and target values.
+
+**Q12. Which loss function is used in this experiment?**
+
+Ans: Binary Crossentropy.
+
+**Q13. Why is Binary Crossentropy used?**
+
+Ans: Because XOR is a binary classification problem.
+
+**Q14. What is the XOR operation?**
+
+Ans: Exclusive OR, which produces one when its two binary inputs are different and zero when they are equal.
+
+**Q15. What is the XOR truth table?**
+
+Ans: (0,0) gives 0; (0,1) gives 1; (1,0) gives 1; and (1,1) gives 0.
+
+**Q16. Is XOR linearly separable?**
+
+Ans: No. A single straight decision boundary cannot perfectly separate the XOR classes.
+
+**Q17. Can a single-layer perceptron solve XOR perfectly?**
+
+Ans: No, because a standard single-layer perceptron learns a linear decision boundary.
+
+**Q18. How can a neural network solve XOR?**
+
+Ans: By using a hidden layer with nonlinear activation functions.
+
+**Q19. Which dataset is used in this experiment?**
+
+Ans: The XOR truth table containing four samples.
+
+**Q20. What is the network architecture used?**
+
+Ans: Two input neurons, four hidden neurons and one output neuron.
+
+**Q21. How many trainable parameters are present?**
+
+Ans: Seventeen trainable parameters.
+
+**Q22. How many input-to-hidden weights are present?**
+
+Ans: Eight weights.
+
+**Q23. How many hidden layer biases are present?**
+
+Ans: Four biases.
+
+**Q24. How many hidden-to-output weights are present?**
+
+Ans: Four weights.
+
+**Q25. How many output layer biases are present?**
+
+Ans: One bias.
+
+**Q26. What is an activation function?**
+
+Ans: A mathematical function applied to a neuron's weighted input.
+
+**Q27. Which activation function is used?**
+
+Ans: Sigmoid activation.
+
+**Q28. What is the sigmoid formula?**
+
+Ans: sigmoid(z) = 1 / (1 + exp(-z)).
+
+**Q29. What is the derivative of sigmoid?**
+
+Ans: sigmoid(z) multiplied by one minus sigmoid(z).
+
+**Q30. What is the output range of sigmoid?**
+
+Ans: Between zero and one for finite real inputs.
+
+**Q31. What is the maximum value of the sigmoid derivative?**
+
+Ans: 0.25, occurring when the sigmoid output is 0.5.
+
+**Q32. What is the learning rate?**
+
+Ans: A hyperparameter controlling the magnitude of parameter updates.
+
+**Q33. What happens when the learning rate is too small?**
+
+Ans: Training may converge very slowly.
+
+**Q34. What happens when the learning rate is too large?**
+
+Ans: Training may become unstable, oscillate or fail to converge.
+
+**Q35. What is the baseline learning rate in this experiment?**
+
+Ans: 0.5.
+
+**Q36. Which learning rates are tested?**
+
+Ans: 0.01, 0.1, 0.5, 1.0 and 5.0.
+
+**Q37. What is the weight update formula?**
+
+Ans: New weight = Old weight - Learning rate multiplied by the weight gradient.
+
+**Q38. What is the bias update formula?**
+
+Ans: New bias = Old bias - Learning rate multiplied by the bias gradient.
+
+**Q39. What is an epoch?**
+
+Ans: One complete pass through the training dataset.
+
+**Q40. How many epochs are used in this experiment?**
+
+Ans: 10,000 epochs for each learning rate.
+
+**Q41. What is batch gradient descent?**
+
+Ans: A gradient descent method that calculates each update using the entire training dataset.
+
+**Q42. Why are weights initialized randomly?**
+
+Ans: Random initialization helps break symmetry so hidden neurons can learn different representations.
+
+**Q43. Can all weights be initialized to zero?**
+
+Ans: It is generally unsuitable for multilayer networks because hidden neurons may remain symmetric and learn identical features.
+
+**Q44. Can biases be initialized to zero?**
+
+Ans: Yes. Zero bias initialization is commonly used with appropriately initialized weights.
+
+**Q45. What is the purpose of a random seed?**
+
+Ans: To make random initialization reproducible.
+
+**Q46. What is the random seed used?**
+
+Ans: 42.
+
+**Q47. What is the vanishing gradient problem?**
+
+Ans: A condition in which gradients become very small as they propagate through earlier network layers.
+
+**Q48. What is the exploding gradient problem?**
+
+Ans: A condition in which gradients become excessively large, potentially causing unstable training.
+
+**Q49. Why can sigmoid cause vanishing gradients?**
+
+Ans: Its derivative becomes very small for saturated inputs and is at most 0.25.
+
+**Q50. What is gradient checking?**
+
+Ans: A technique that compares analytical gradients with numerical approximations to verify gradient calculations.
+
+**Q51. What is the central difference approximation?**
+
+Ans: A numerical derivative approximation obtained by subtracting the function values at theta plus epsilon and theta minus epsilon, then dividing by twice epsilon.
+
+**Q52. What is epsilon in gradient checking?**
+
+Ans: A small perturbation applied to a parameter when calculating its numerical gradient.
+
+**Q53. What is the epsilon value used?**
+
+Ans: 0.00001.
+
+**Q54. What is the relative gradient error threshold?**
+
+Ans: 0.000001.
+
+**Q55. Why is gradient checking not performed during every epoch?**
+
+Ans: Numerical gradient calculation is computationally expensive and is mainly used to verify implementations.
+
+**Q56. What is the classification threshold used?**
+
+Ans: 0.5.
+
+**Q57. How is classification accuracy calculated?**
+
+Ans: The number of correct predictions divided by the total number of predictions, multiplied by 100.
+
+**Q58. What is a decision boundary?**
+
+Ans: A boundary in feature space that separates different predicted classes.
+
+**Q59. Does 100 percent XOR training accuracy prove generalization?**
+
+Ans: No. It only demonstrates that the network correctly classifies the four training samples.
+
+**Q60. What is the main objective of this experiment?**
+
+Ans: To understand and implement forward propagation, error calculation, backpropagation, gradient descent and the effect of learning rate on neural network training.
