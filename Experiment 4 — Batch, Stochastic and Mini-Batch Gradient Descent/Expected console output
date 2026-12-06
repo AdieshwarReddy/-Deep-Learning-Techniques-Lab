@@ -1,0 +1,67 @@
+=================================================================
+GRADIENT DESCENT ALGORITHM COMPARISON
+=================================================================
+
+Total samples: 40
+Training samples: 32
+Testing samples: 8
+Epochs: 500
+Learning rate: 0.05
+Mini-batch size: 8
+Initial loss: 0.6931471805599453
+
+=================================================================
+TRAINING: Batch GD
+=================================================================
+
+Training_Accuracy: [Measured value]
+Testing_Accuracy: [Measured value]
+Training_Loss: [Measured value]
+Testing_Loss: [Measured value]
+Weight: [Calculated value]
+Bias: [Calculated value]
+Updates: 500
+Training_Time_Seconds: [Measured value]
+
+=================================================================
+TRAINING: Stochastic GD
+=================================================================
+
+Training_Accuracy: [Measured value]
+Testing_Accuracy: [Measured value]
+Training_Loss: [Measured value]
+Testing_Loss: [Measured value]
+Weight: [Calculated value]
+Bias: [Calculated value]
+Updates: 16000
+Training_Time_Seconds: [Measured value]
+
+=================================================================
+TRAINING: Mini-Batch GD
+=================================================================
+
+Training_Accuracy: [Measured value]
+Testing_Accuracy: [Measured value]
+Training_Loss: [Measured value]
+Testing_Loss: [Measured value]
+Weight: [Calculated value]
+Bias: [Calculated value]
+Updates: 2000
+Training_Time_Seconds: [Measured value]
+
+=================================================================
+FINAL COMPARISON
+=================================================================
+
+[Performance comparison table]
+
+Sample Insurance Predictions:
+
+[Predicted probabilities and class labels]
+
+=================================================================
+EXPERIMENT COMPLETED
+=================================================================
+
+Algorithms Compared: 3
+Results saved in: [Experiment directory]/outputs
