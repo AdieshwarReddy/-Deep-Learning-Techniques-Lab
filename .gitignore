@@ -1,0 +1,48 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# IDE settings
+.vscode/
+.idea/
+
+# Datasets
+datasets/
+data/raw/
+data/processed/
+downloads/
+
+# Large model files
+*.h5
+*.hdf5
+*.keras
+*.ckpt
+*.pt
+*.pth
+*.bin
+
+# Archives
+*.zip
+*.tar
+*.gz
+
+# Logs
+logs/
+*.log
+
+# Environment variables
+.env
+.env.*
+
+# Operating system files
+.DS_Store
+Thumbs.db
