@@ -1,0 +1,241 @@
+## Experiment 7: Word2Vec and Pretrained Models
+
+**Q1. What is Natural Language Processing?**
+
+Ans: Natural Language Processing is a field of artificial intelligence concerned with processing and understanding human language.
+
+**Q2. What is Word2Vec?**
+
+Ans: Word2Vec is a neural network-based technique for learning dense numerical representations of words from text.
+
+**Q3. Who introduced Word2Vec?**
+
+Ans: Tomas Mikolov and colleagues at Google in 2013.
+
+**Q4. What is a word embedding?**
+
+Ans: A dense numerical vector representing a word in a continuous vector space.
+
+**Q5. Why are word embeddings required?**
+
+Ans: They convert words into numerical representations that machine learning algorithms can process.
+
+**Q6. What are the two main Word2Vec architectures?**
+
+Ans: Continuous Bag of Words and Skip-Gram.
+
+**Q7. What is the full form of CBOW?**
+
+Ans: Continuous Bag of Words.
+
+**Q8. How does CBOW work?**
+
+Ans: CBOW predicts a target word using its surrounding context words.
+
+**Q9. How does Skip-Gram work?**
+
+Ans: Skip-Gram predicts surrounding context words using a target word.
+
+**Q10. What is the main difference between CBOW and Skip-Gram?**
+
+Ans: CBOW predicts the target from context, while Skip-Gram predicts context from the target.
+
+**Q11. Which architecture is generally faster to train?**
+
+Ans: CBOW is often faster, although actual performance depends on the implementation and configuration.
+
+**Q12. Which architecture often performs well for rare words?**
+
+Ans: Skip-Gram.
+
+**Q13. What is a corpus?**
+
+Ans: A collection of textual data used for language processing or model training.
+
+**Q14. What is vocabulary?**
+
+Ans: The collection of distinct words or tokens represented by a model.
+
+**Q15. What is tokenization?**
+
+Ans: The process of dividing text into smaller units such as words or subwords.
+
+**Q16. Which dataset is used for training Word2Vec in this experiment?**
+
+Ans: The Text8 dataset.
+
+**Q17. What is the source of the Text8 dataset?**
+
+Ans: Preprocessed English Wikipedia text.
+
+**Q18. Which Python library is used to implement Word2Vec?**
+
+Ans: Gensim.
+
+**Q19. What is vector size?**
+
+Ans: The number of numerical dimensions in a word embedding.
+
+**Q20. What vector size is used for the locally trained models?**
+
+Ans: 100 dimensions.
+
+**Q21. What is context window size?**
+
+Ans: The maximum distance from a target word within which surrounding words may be considered as context.
+
+**Q22. What window size is used in this experiment?**
+
+Ans: Five.
+
+**Q23. What is min_count in Word2Vec?**
+
+Ans: The minimum corpus frequency required for a word to be included in the vocabulary.
+
+**Q24. What min_count value is used?**
+
+Ans: Five.
+
+**Q25. What is an epoch?**
+
+Ans: One complete training pass through the corpus.
+
+**Q26. How many epochs are used in this experiment?**
+
+Ans: Five epochs for each locally trained model.
+
+**Q27. What is the sg parameter in Gensim?**
+
+Ans: It selects the Word2Vec architecture.
+
+**Q28. What does sg=0 represent?**
+
+Ans: CBOW.
+
+**Q29. What does sg=1 represent?**
+
+Ans: Skip-Gram.
+
+**Q30. What is negative sampling?**
+
+Ans: A training technique that learns from observed word-context pairs and sampled negative examples.
+
+**Q31. Why is negative sampling used?**
+
+Ans: To reduce the computational cost associated with predicting over a large vocabulary.
+
+**Q32. How many negative samples are used in this experiment?**
+
+Ans: Five negative samples per applicable training example.
+
+**Q33. What is cosine similarity?**
+
+Ans: A measure of directional similarity between two vectors based on the cosine of their angle.
+
+**Q34. What is the cosine similarity formula?**
+
+Ans: Dot product of two vectors divided by the product of their magnitudes.
+
+**Q35. What is the theoretical range of cosine similarity?**
+
+Ans: Minus one to positive one.
+
+**Q36. What does a cosine similarity of one indicate?**
+
+Ans: The vectors point in the same direction.
+
+**Q37. What does most_similar() do in Gensim?**
+
+Ans: It retrieves vocabulary entries whose vectors are most similar to a specified word or vector combination.
+
+**Q38. What is a word analogy?**
+
+Ans: A relationship between words that can sometimes be represented through embedding vector arithmetic.
+
+**Q39. Give an example of a Word2Vec analogy.**
+
+Ans: King minus man plus woman may produce a vector close to queen.
+
+**Q40. Are Word2Vec analogy predictions always correct?**
+
+Ans: No. Predictions depend on the training corpus, vocabulary and learned representations.
+
+**Q41. What is a pretrained Word2Vec model?**
+
+Ans: A Word2Vec model whose word embeddings were learned previously from a text corpus.
+
+**Q42. Which pretrained model is used in this experiment?**
+
+Ans: Google News Word2Vec.
+
+**Q43. What is the Gensim identifier of the pretrained model?**
+
+Ans: word2vec-google-news-300.
+
+**Q44. What is the embedding size of Google News Word2Vec?**
+
+Ans: 300 dimensions.
+
+**Q45. Approximately how many vocabulary entries are available in the complete Google News model?**
+
+Ans: Approximately three million words and phrases.
+
+**Q46. What vocabulary limit is used by default in this experiment?**
+
+Ans: 200000 entries.
+
+**Q47. Why is the pretrained vocabulary restricted?**
+
+Ans: To reduce memory consumption when loading the model.
+
+**Q48. What is the advantage of pretrained embeddings?**
+
+Ans: They provide previously learned word representations without requiring training from scratch.
+
+**Q49. What is an out-of-vocabulary word?**
+
+Ans: A word that is unavailable in the model's vocabulary.
+
+**Q50. Can standard Word2Vec directly generate embeddings for unseen words?**
+
+Ans: No. Standard Word2Vec requires the word to exist in its learned vocabulary.
+
+**Q51. What is KeyedVectors in Gensim?**
+
+Ans: A data structure for storing and accessing learned vectors and performing similarity operations.
+
+**Q52. What is the difference between Word2Vec and KeyedVectors?**
+
+Ans: Word2Vec supports model training, while KeyedVectors primarily stores and provides access to learned embeddings.
+
+**Q53. What is PCA?**
+
+Ans: Principal Component Analysis is a dimensionality reduction technique that identifies directions of maximum variance in centered data.
+
+**Q54. Why is PCA used in this experiment?**
+
+Ans: To project high-dimensional word embeddings into two dimensions for visualization.
+
+**Q55. What is word analogy accuracy?**
+
+Ans: The proportion of correctly predicted analogies among evaluated questions.
+
+**Q56. What is vocabulary coverage?**
+
+Ans: The proportion of benchmark questions for which all required words are available in the model.
+
+**Q57. Why should models be evaluated on shared covered questions?**
+
+Ans: To compare accuracy using the same evaluation examples rather than different subsets.
+
+**Q58. What is a limitation of static word embeddings?**
+
+Ans: A word generally has the same vector regardless of its meaning in a particular sentence.
+
+**Q59. What are the applications of Word2Vec?**
+
+Ans: Semantic search, sentiment analysis, document classification, text clustering, recommendation systems and other NLP applications.
+
+**Q60. What is the main objective of this experiment?**
+
+Ans: To train CBOW and Skip-Gram Word2Vec models using real-world text and evaluate pretrained Google News embeddings through semantic similarity, word analogies and vocabulary coverage.
