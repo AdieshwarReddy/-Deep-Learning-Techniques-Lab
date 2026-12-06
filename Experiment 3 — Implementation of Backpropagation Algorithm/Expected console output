@@ -1,0 +1,78 @@
+============================================================
+BACKPROPAGATION ALGORITHM
+============================================================
+
+Input Dataset:
+
+[[0. 0.]
+ [0. 1.]
+ [1. 0.]
+ [1. 1.]]
+
+Expected Output:
+
+[[0.]
+ [1.]
+ [1.]
+ [0.]]
+
+Gradient Checking:
+
+Relative Error: [Calculated value]
+
+[Gradient check status]
+
+============================================================
+LEARNING RATE: 0.01
+============================================================
+
+Epoch     1/10000 | Loss: [Calculated value]
+Epoch  1000/10000 | Loss: [Calculated value]
+Epoch  2000/10000 | Loss: [Calculated value]
+...
+Epoch 10000/10000 | Loss: [Calculated value]
+
+Final Loss: [Calculated value]
+Training Accuracy: [Calculated value]
+
+============================================================
+LEARNING RATE: 0.1
+============================================================
+
+...
+
+============================================================
+LEARNING RATE COMPARISON
+============================================================
+
+Learning_Rate  Epochs  Final_Loss  Accuracy_Percent
+
+0.01           10000   [Value]     [Value]
+0.10           10000   [Value]     [Value]
+0.50           10000   [Value]     [Value]
+1.00           10000   [Value]     [Value]
+5.00           10000   [Value]     [Value]
+
+============================================================
+BASELINE XOR PREDICTIONS
+============================================================
+
+Input_1 Input_2 Actual Probability Predicted
+
+0       0       0      [Value]     [Value]
+0       1       1      [Value]     [Value]
+1       0       1      [Value]     [Value]
+1       1       0      [Value]     [Value]
+
+============================================================
+EXPERIMENT COMPLETED
+============================================================
+
+Learning Rates Tested: 5
+Total Trainable Parameters: 17
+Baseline Learning Rate: 0.5
+Baseline Final Loss: [Calculated value]
+Baseline Training Accuracy: [Calculated value]
+Gradient Check: [Status]
+
+Results saved in: outputs
