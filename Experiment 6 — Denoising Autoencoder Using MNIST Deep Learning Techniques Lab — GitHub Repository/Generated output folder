@@ -1,0 +1,21 @@
+06_Denoising_Autoencoder/
+├── README.md
+├── DenoisingAutoencoder.py
+├── OUTPUT.md
+└── outputs/
+    ├── original_vs_noisy.png
+    ├── model_summary.txt
+    ├── training_history.csv
+    ├── training_loss.png
+    ├── reconstruction_metrics.csv
+    ├── image_reconstruction.png
+    ├── reconstruction_error.png
+    ├── mse_comparison.png
+    ├── mae_comparison.png
+    ├── psnr_db_comparison.png
+    ├── ssim_comparison.png
+    ├── latent_representation.png
+    ├── experiment_summary.json
+    ├── denoising_autoencoder.keras
+    ├── encoder.keras
+    └── decoder.keras
