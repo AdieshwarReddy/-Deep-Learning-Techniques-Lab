@@ -1,0 +1,241 @@
+## Experiment 6: Denoising Autoencoder
+
+**Q1. What is an autoencoder?**
+
+Ans: An autoencoder is a neural network that learns a representation of input data and attempts to reconstruct the original input.
+
+**Q2. What are the main components of an autoencoder?**
+
+Ans: Encoder, latent representation and decoder.
+
+**Q3. What is an encoder?**
+
+Ans: The part of an autoencoder that transforms input data into a latent representation.
+
+**Q4. What is a decoder?**
+
+Ans: The part of an autoencoder that reconstructs data from its latent representation.
+
+**Q5. What is a latent representation?**
+
+Ans: An internal representation containing features learned from the input data.
+
+**Q6. What is a bottleneck layer?**
+
+Ans: A layer or representation that restricts information capacity and encourages useful feature learning.
+
+**Q7. What is a denoising autoencoder?**
+
+Ans: An autoencoder trained to reconstruct clean data from corrupted or noisy inputs.
+
+**Q8. What is the difference between a conventional autoencoder and a denoising autoencoder?**
+
+Ans: A conventional autoencoder reconstructs its input, while a denoising autoencoder reconstructs clean targets from corrupted inputs.
+
+**Q9. Does an autoencoder require class labels?**
+
+Ans: No. Standard reconstruction training uses the input data or its clean version as the target.
+
+**Q10. Is autoencoder training unsupervised learning?**
+
+Ans: It is traditionally categorized as unsupervised representation learning and can also be described as self-supervised learning.
+
+**Q11. What is reconstruction error?**
+
+Ans: The difference between the original data and its reconstructed version.
+
+**Q12. What is the objective of a denoising autoencoder?**
+
+Ans: To learn useful features that allow clean data to be reconstructed from noisy inputs.
+
+**Q13. Which dataset is used in this experiment?**
+
+Ans: The MNIST handwritten digit dataset.
+
+**Q14. What is the full form of MNIST?**
+
+Ans: Modified National Institute of Standards and Technology.
+
+**Q15. How many images are present in MNIST?**
+
+Ans: 70000 images.
+
+**Q16. How many original training images are available?**
+
+Ans: 60000 images.
+
+**Q17. How many training images are used in this experiment?**
+
+Ans: 54000 images.
+
+**Q18. How many validation images are used?**
+
+Ans: 6000 images.
+
+**Q19. How many testing images are used?**
+
+Ans: 10000 images.
+
+**Q20. What is the dimension of an MNIST image?**
+
+Ans: 28 by 28 pixels.
+
+**Q21. How many channels are present in an MNIST image?**
+
+Ans: One grayscale channel.
+
+**Q22. Why are images normalized?**
+
+Ans: To place pixel values on a consistent numerical scale and support stable model training.
+
+**Q23. What is the normalized pixel range?**
+
+Ans: Zero to one.
+
+**Q24. What type of noise is used in this experiment?**
+
+Ans: Gaussian noise.
+
+**Q25. What is Gaussian noise?**
+
+Ans: Random noise whose values follow a Gaussian or normal probability distribution.
+
+**Q26. What noise factor is used?**
+
+Ans: 0.4.
+
+**Q27. Why are noisy pixel values clipped?**
+
+Ans: To ensure that corrupted pixel values remain between zero and one.
+
+**Q28. Which type of autoencoder is implemented?**
+
+Ans: A convolutional denoising autoencoder.
+
+**Q29. Why are convolutional layers used?**
+
+Ans: They learn spatial features and local patterns from images.
+
+**Q30. What is a convolution kernel?**
+
+Ans: A small matrix of trainable weights used to extract local features.
+
+**Q31. What kernel size is used in this experiment?**
+
+Ans: 3 by 3.
+
+**Q32. What is same padding?**
+
+Ans: Padding that preserves spatial dimensions for convolution with stride one.
+
+**Q33. What is max pooling?**
+
+Ans: A downsampling operation that selects the maximum value within each local region.
+
+**Q34. Why is pooling used in the encoder?**
+
+Ans: To reduce spatial dimensions and computational requirements while retaining prominent features.
+
+**Q35. What is upsampling?**
+
+Ans: An operation that increases the spatial dimensions of a feature map.
+
+**Q36. Why is upsampling used in the decoder?**
+
+Ans: To restore the spatial dimensions required for image reconstruction.
+
+**Q37. Which activation function is used in hidden convolutional layers?**
+
+Ans: ReLU.
+
+**Q38. What is the full form of ReLU?**
+
+Ans: Rectified Linear Unit.
+
+**Q39. What is the ReLU function?**
+
+Ans: ReLU(x) = max(0, x).
+
+**Q40. Which activation function is used in the output layer?**
+
+Ans: Sigmoid.
+
+**Q41. Why is sigmoid used in the output layer?**
+
+Ans: It restricts output values to the normalized image pixel range.
+
+**Q42. What is the input shape of the autoencoder?**
+
+Ans: 28 x 28 x 1.
+
+**Q43. What is the latent representation shape?**
+
+Ans: 7 x 7 x 4.
+
+**Q44. How many scalar values are present in the original image?**
+
+Ans: 784 values.
+
+**Q45. How many scalar values are present in the latent representation?**
+
+Ans: 196 values.
+
+**Q46. What is the representation size reduction percentage?**
+
+Ans: 75 percent.
+
+**Q47. How many trainable parameters are present in this architecture?**
+
+Ans: 11045 parameters.
+
+**Q48. Which optimizer is used?**
+
+Ans: Adam.
+
+**Q49. What learning rate is used?**
+
+Ans: 0.001.
+
+**Q50. Which loss function is used?**
+
+Ans: Mean Squared Error.
+
+**Q51. What is Mean Squared Error?**
+
+Ans: The average squared difference between actual and reconstructed values.
+
+**Q52. What is Mean Absolute Error?**
+
+Ans: The average absolute difference between actual and reconstructed values.
+
+**Q53. What is PSNR?**
+
+Ans: Peak Signal-to-Noise Ratio, a metric used to evaluate reconstruction quality relative to the maximum possible signal value.
+
+**Q54. Does higher PSNR indicate better reconstruction?**
+
+Ans: Generally, yes, when comparing images using the same maximum pixel value and evaluation method.
+
+**Q55. What is SSIM?**
+
+Ans: Structural Similarity Index, a metric that measures structural similarity between images.
+
+**Q56. What is early stopping?**
+
+Ans: A training technique that stops training when a monitored validation metric fails to improve for a specified period.
+
+**Q57. What is the maximum number of training epochs?**
+
+Ans: Thirty epochs.
+
+**Q58. What batch size is used?**
+
+Ans: 128 images.
+
+**Q59. What are the applications of denoising autoencoders?**
+
+Ans: Image restoration, signal denoising, feature extraction, anomaly detection and representation learning.
+
+**Q60. What is the main objective of this experiment?**
+
+Ans: To train a convolutional denoising autoencoder that reconstructs clean MNIST images from noisy inputs and evaluate reconstruction quality.
