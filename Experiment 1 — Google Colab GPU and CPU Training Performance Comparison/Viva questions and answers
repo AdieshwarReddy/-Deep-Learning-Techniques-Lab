@@ -1,0 +1,243 @@
+# Deep Learning Techniques Lab - Viva Questions
+
+## Experiment 1: Google Colab GPU and CPU Comparison
+
+**Q1. What is deep learning?**
+
+Ans: Deep learning is a branch of machine learning that uses multilayer neural networks to learn representations and patterns from data.
+
+**Q2. What is Google Colab?**
+
+Ans: Google Colab is a cloud-based notebook environment for writing and executing Python programs.
+
+**Q3. What is the full form of CPU?**
+
+Ans: Central Processing Unit.
+
+**Q4. What is the full form of GPU?**
+
+Ans: Graphics Processing Unit.
+
+**Q5. What is the full form of TPU?**
+
+Ans: Tensor Processing Unit.
+
+**Q6. What is the difference between CPU and GPU?**
+
+Ans: CPUs are optimized for general-purpose computing, while GPUs are designed for highly parallel computations.
+
+**Q7. Why are GPUs used in deep learning?**
+
+Ans: GPUs efficiently perform parallel matrix multiplications and tensor operations.
+
+**Q8. Is GPU compulsory for deep learning?**
+
+Ans: No. Deep learning models can also be trained using CPUs.
+
+**Q9. Does a GPU always provide faster training?**
+
+Ans: No. Performance depends on hardware, model size, batch size and computational overhead.
+
+**Q10. What is TensorFlow?**
+
+Ans: TensorFlow is an open-source framework for machine learning and numerical computation.
+
+**Q11. What is Keras?**
+
+Ans: Keras is a high-level deep learning API used to build and train neural networks.
+
+**Q12. What is NumPy?**
+
+Ans: NumPy is a Python library for numerical computing and multidimensional arrays.
+
+**Q13. What is Pandas?**
+
+Ans: Pandas is a Python library for manipulating and analyzing structured data.
+
+**Q14. What is Matplotlib?**
+
+Ans: Matplotlib is a Python library used for data visualization.
+
+**Q15. Which dataset is used in this experiment?**
+
+Ans: MNIST handwritten digit dataset.
+
+**Q16. What is the full form of MNIST?**
+
+Ans: Modified National Institute of Standards and Technology.
+
+**Q17. How many images are present in MNIST?**
+
+Ans: 70,000 images.
+
+**Q18. How many official training images are available?**
+
+Ans: 60,000 images.
+
+**Q19. How many official testing images are available?**
+
+Ans: 10,000 images.
+
+**Q20. What are the dimensions of an MNIST image?**
+
+Ans: 28 by 28 pixels.
+
+**Q21. How many classes are present in MNIST?**
+
+Ans: Ten classes representing digits zero through nine.
+
+**Q22. What is data preprocessing?**
+
+Ans: Preparing raw data into a suitable format for model training.
+
+**Q23. What is normalization?**
+
+Ans: Transforming numerical values into a consistent range or scale.
+
+**Q24. How are MNIST images normalized?**
+
+Ans: Pixel values are divided by 255.
+
+**Q25. What is the normalized pixel range?**
+
+Ans: Zero to one.
+
+**Q26. What is an artificial neural network?**
+
+Ans: A computational model consisting of interconnected artificial neurons.
+
+**Q27. What is an input layer?**
+
+Ans: The layer that receives input features.
+
+**Q28. What is a hidden layer?**
+
+Ans: An intermediate layer that learns transformations and representations of input data.
+
+**Q29. What is an output layer?**
+
+Ans: The final layer that generates model predictions.
+
+**Q30. What is a Dense layer?**
+
+Ans: A fully connected neural network layer in which each neuron receives inputs from all units in the preceding layer.
+
+**Q31. What is a Flatten layer?**
+
+Ans: A layer that converts multidimensional input into a one-dimensional vector without learning parameters.
+
+**Q32. How many values are produced by flattening a 28 x 28 image?**
+
+Ans: 784 values.
+
+**Q33. What is an activation function?**
+
+Ans: A mathematical function applied to neuron outputs, often introducing nonlinearity.
+
+**Q34. What is ReLU?**
+
+Ans: Rectified Linear Unit, defined as max(0, x).
+
+**Q35. What is Softmax?**
+
+Ans: A function that converts logits into a probability distribution across classes.
+
+**Q36. Why does the output layer contain ten neurons?**
+
+Ans: Because MNIST contains ten digit classes.
+
+**Q37. What is a weight?**
+
+Ans: A trainable parameter controlling the contribution of an input to a neuron.
+
+**Q38. What is bias?**
+
+Ans: A trainable additive parameter used to shift a neuron's weighted input.
+
+**Q39. What is an epoch?**
+
+Ans: One complete pass through the training dataset.
+
+**Q40. What is batch size?**
+
+Ans: The number of training samples processed before a typical parameter update.
+
+**Q41. What is the batch size used in this experiment?**
+
+Ans: 128.
+
+**Q42. How many epochs are used?**
+
+Ans: Five epochs.
+
+**Q43. What is a loss function?**
+
+Ans: A mathematical function that measures prediction error.
+
+**Q44. Which loss function is used in this experiment?**
+
+Ans: Sparse Categorical Crossentropy.
+
+**Q45. What is an optimizer?**
+
+Ans: An algorithm that updates model parameters to minimize the loss function.
+
+**Q46. Which optimizer is used?**
+
+Ans: Adam optimizer.
+
+**Q47. What is the learning rate?**
+
+Ans: A hyperparameter controlling the magnitude of parameter updates during optimization.
+
+**Q48. What learning rate is used?**
+
+Ans: 0.001.
+
+**Q49. What is training accuracy?**
+
+Ans: The proportion of correctly classified training samples.
+
+**Q50. What is validation accuracy?**
+
+Ans: The proportion of correctly classified validation samples.
+
+**Q51. What is test accuracy?**
+
+Ans: The proportion of correctly classified samples in the held-out test dataset.
+
+**Q52. Why is validation data used?**
+
+Ans: To monitor model generalization and support training or model-selection decisions.
+
+**Q53. Why should test data not be used for training?**
+
+Ans: To preserve an independent evaluation of the trained model.
+
+**Q54. What is GPU speedup?**
+
+Ans: The ratio of CPU training time to GPU training time.
+
+**Q55. How is training time measured in this program?**
+
+Ans: Using Python's time.perf_counter() function around model.fit().
+
+**Q56. Why are identical initial weights used?**
+
+Ans: To reduce differences caused by random initialization when comparing CPU and GPU performance.
+
+**Q57. How many trainable parameters are present in the model?**
+
+Ans: 535,818.
+
+**Q58. How can GPU availability be checked in TensorFlow?**
+
+Ans: Using tf.config.list_physical_devices("GPU").
+
+**Q59. What happens if a GPU is unavailable?**
+
+Ans: The program performs CPU training and skips GPU training and speedup calculation.
+
+**Q60. What is the objective of this experiment?**
+
+Ans: To understand Google Colab, preprocess the MNIST dataset, train a neural network and compare CPU and GPU training performance.
