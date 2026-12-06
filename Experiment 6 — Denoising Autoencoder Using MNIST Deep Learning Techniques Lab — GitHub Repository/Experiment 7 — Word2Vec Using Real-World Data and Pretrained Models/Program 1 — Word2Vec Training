@@ -1,0 +1,876 @@
+"""
+Experiment 7A: Word2Vec Training
+
+Train CBOW and Skip-Gram models using
+the Wikipedia-derived Text8 corpus.
+"""
+
+from pathlib import Path
+import time
+import json
+
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
+import gensim.downloader as api
+
+from gensim.models import Word2Vec
+
+from sklearn.decomposition import PCA
+
+
+# 1. Configuration
+
+SEED = 42
+VECTOR_SIZE = 100
+WINDOW_SIZE = 5
+MIN_COUNT = 5
+EPOCHS = 5
+WORKERS = 1
+NEGATIVE = 5
+
+BASE_DIR = Path(__file__).resolve().parent
+
+OUTPUT_DIR = BASE_DIR / "outputs"
+
+OUTPUT_DIR.mkdir(exist_ok=True)
+
+
+# 2. Evaluation examples
+
+SIMILARITY_PAIRS = [
+
+    ("king", "queen"),
+    ("man", "woman"),
+    ("computer", "software"),
+    ("doctor", "hospital"),
+    ("car", "vehicle"),
+    ("dog", "cat"),
+    ("india", "china"),
+    ("king", "computer")
+
+]
+
+ANALOGIES = [
+
+    ("man", "king", "woman", "queen"),
+    ("paris", "france", "rome", "italy"),
+    ("berlin", "germany", "tokyo", "japan"),
+    ("india", "delhi", "china", "beijing"),
+    ("good", "better", "bad", "worse"),
+    ("walk", "walking", "run", "running"),
+    ("small", "smaller", "large", "larger"),
+    ("one", "two", "three", "four"),
+    ("boy", "girl", "man", "woman"),
+    ("france", "french", "germany", "german")
+
+]
+
+VISUALIZATION_WORDS = [
+
+    "king", "queen", "prince", "princess",
+
+    "man", "woman", "boy", "girl",
+
+    "dog", "cat", "horse", "animal",
+
+    "computer", "software", "hardware",
+    "internet",
+
+    "india", "china", "japan", "france",
+
+    "doctor", "hospital", "medicine",
+    "health"
+
+]
+
+
+# 3. Load dataset
+
+def load_corpus():
+
+    print("\nLoading Text8 Dataset")
+
+    start_time = time.perf_counter()
+
+    corpus = api.load("text8")
+
+    loading_time = (
+        time.perf_counter() - start_time
+    )
+
+    print(
+        "Dataset loading time:",
+        f"{loading_time:.2f} seconds"
+    )
+
+    return corpus
+
+
+# 4. Train Word2Vec model
+
+def train_model(corpus, architecture):
+
+    if architecture not in ["CBOW", "Skip-Gram"]:
+
+        raise ValueError(
+            "Unsupported Word2Vec architecture."
+        )
+
+    sg = 0 if architecture == "CBOW" else 1
+
+    print("\n" + "=" * 60)
+
+    print("TRAINING:", architecture)
+
+    print("=" * 60)
+
+    model = Word2Vec(
+
+        vector_size=VECTOR_SIZE,
+
+        window=WINDOW_SIZE,
+
+        min_count=MIN_COUNT,
+
+        workers=WORKERS,
+
+        sg=sg,
+
+        negative=NEGATIVE,
+
+        seed=SEED,
+
+        epochs=EPOCHS
+
+    )
+
+    start_time = time.perf_counter()
+
+    model.build_vocab(corpus)
+
+    model.train(
+
+        corpus,
+
+        total_examples=model.corpus_count,
+
+        epochs=EPOCHS
+
+    )
+
+    training_time = (
+        time.perf_counter() - start_time
+    )
+
+    print("Vocabulary Size:", len(model.wv))
+
+    print("Vector Dimensions:", model.wv.vector_size)
+
+    print("Corpus Words:", model.corpus_total_words)
+
+    print(
+        "Training Time:",
+        f"{training_time:.2f} seconds"
+    )
+
+    return model, training_time
+
+
+# 5. Semantic similarity
+
+def evaluate_similarity(vectors, model_name):
+
+    results = []
+
+    for word1, word2 in SIMILARITY_PAIRS:
+
+        if word1 in vectors and word2 in vectors:
+
+            similarity = float(
+
+                vectors.similarity(word1, word2)
+
+            )
+
+        else:
+
+            similarity = None
+
+        results.append({
+
+            "Model": model_name,
+
+            "Word_1": word1,
+
+            "Word_2": word2,
+
+            "Cosine_Similarity": similarity
+
+        })
+
+    return results
+
+
+# 6. Retrieve similar words
+
+def find_similar_words(vectors, model_name):
+
+    results = []
+
+    query_words = [
+
+        "king",
+        "computer",
+        "india",
+        "doctor",
+        "science"
+
+    ]
+
+    print("\nMost Similar Words:", model_name)
+
+    for word in query_words:
+
+        if word not in vectors:
+
+            print(word, ": Not in vocabulary")
+
+            continue
+
+        similar_words = vectors.most_similar(
+
+            word,
+
+            topn=5
+
+        )
+
+        print(f"\nWords similar to '{word}':")
+
+        for similar_word, score in similar_words:
+
+            print(
+                f"{similar_word}: {score:.4f}"
+            )
+
+            results.append({
+
+                "Model": model_name,
+
+                "Query_Word": word,
+
+                "Similar_Word": similar_word,
+
+                "Similarity": float(score)
+
+            })
+
+    return results
+
+
+# 7. Word analogy evaluation
+
+def evaluate_analogies(vectors, model_name):
+
+    results = []
+
+    for question_id, (a, b, c, expected) in enumerate(
+        ANALOGIES,
+        start=1
+    ):
+
+        words = [a, b, c, expected]
+
+        covered = all(
+            word in vectors for word in words
+        )
+
+        prediction = None
+
+        similarity = None
+
+        correct = None
+
+        if covered:
+
+            candidates = vectors.most_similar(
+
+                positive=[b, c],
+
+                negative=[a],
+
+                topn=1
+
+            )
+
+            prediction, similarity = candidates[0]
+
+            similarity = float(similarity)
+
+            correct = prediction == expected
+
+        results.append({
+
+            "Model": model_name,
+
+            "Question_ID": question_id,
+
+            "Word_A": a,
+
+            "Word_B": b,
+
+            "Word_C": c,
+
+            "Expected": expected,
+
+            "Predicted": prediction,
+
+            "Similarity": similarity,
+
+            "Covered": covered,
+
+            "Correct": correct
+
+        })
+
+    return results
+
+
+# 8. Calculate analogy metrics
+
+def analogy_metrics(results):
+
+    covered_results = [
+
+        row for row in results
+
+        if row["Covered"]
+
+    ]
+
+    correct_count = sum(
+
+        row["Correct"] is True
+
+        for row in covered_results
+
+    )
+
+    total = len(results)
+
+    covered_count = len(covered_results)
+
+    accuracy = (
+
+        correct_count / covered_count
+
+        if covered_count else None
+
+    )
+
+    coverage = (
+
+        covered_count / total
+
+        if total else None
+
+    )
+
+    return {
+
+        "Total_Questions": total,
+
+        "Covered_Questions": covered_count,
+
+        "Correct_Predictions": correct_count,
+
+        "Analogy_Accuracy": accuracy,
+
+        "Vocabulary_Coverage": coverage
+
+    }
+
+
+# 9. Compare on shared questions
+
+def shared_question_comparison(results):
+
+    model_names = sorted({
+
+        row["Model"] for row in results
+
+    })
+
+    covered_sets = []
+
+    for model_name in model_names:
+
+        covered_sets.append({
+
+            row["Question_ID"]
+
+            for row in results
+
+            if row["Model"] == model_name
+
+            and row["Covered"]
+
+        })
+
+    shared_ids = (
+
+        set.intersection(*covered_sets)
+
+        if covered_sets else set()
+
+    )
+
+    comparison = []
+
+    for model_name in model_names:
+
+        selected = [
+
+            row for row in results
+
+            if row["Model"] == model_name
+
+            and row["Question_ID"] in shared_ids
+
+        ]
+
+        correct_count = sum(
+
+            row["Correct"] is True
+
+            for row in selected
+
+        )
+
+        comparison.append({
+
+            "Model": model_name,
+
+            "Shared_Questions": len(selected),
+
+            "Correct_Predictions": correct_count,
+
+            "Shared_Accuracy": (
+
+                correct_count / len(selected)
+
+                if selected else None
+
+            )
+
+        })
+
+    return comparison
+
+
+# 10. PCA visualization
+
+def visualize_embeddings(vectors, model_name):
+
+    words = [
+
+        word for word in VISUALIZATION_WORDS
+
+        if word in vectors
+
+    ]
+
+    if len(words) < 2:
+
+        print("Insufficient words for PCA.")
+
+        return
+
+    embeddings = np.array([
+
+        vectors[word] for word in words
+
+    ])
+
+    pca = PCA(n_components=2)
+
+    reduced = pca.fit_transform(embeddings)
+
+    plt.figure(figsize=(12, 8))
+
+    plt.scatter(
+
+        reduced[:, 0],
+
+        reduced[:, 1],
+
+        alpha=0.8
+
+    )
+
+    for i, word in enumerate(words):
+
+        plt.annotate(
+
+            word,
+
+            (reduced[i, 0], reduced[i, 1]),
+
+            xytext=(4, 4),
+
+            textcoords="offset points"
+
+        )
+
+    plt.xlabel("Principal Component 1")
+
+    plt.ylabel("Principal Component 2")
+
+    plt.title(f"{model_name} Word Embeddings")
+
+    plt.grid(alpha=0.3)
+
+    plt.tight_layout()
+
+    filename = model_name.lower().replace(
+        "-", "_"
+    ).replace(" ", "_")
+
+    plt.savefig(
+
+        OUTPUT_DIR / f"{filename}_embeddings.png",
+
+        dpi=150
+
+    )
+
+    plt.close()
+
+
+# 11. Save trained models
+
+def save_model(model, model_name):
+
+    filename = model_name.lower().replace(
+        "-", "_"
+    )
+
+    model.save(
+
+        str(OUTPUT_DIR / f"{filename}.model")
+
+    )
+
+    model.wv.save(
+
+        str(OUTPUT_DIR / f"{filename}.kv")
+
+    )
+
+    print("Saved model:", filename)
+
+
+# 12. Main program
+
+def main():
+
+    print("=" * 65)
+
+    print("WORD2VEC TRAINING USING TEXT8")
+
+    print("=" * 65)
+
+    corpus = load_corpus()
+
+    all_similarity_results = []
+
+    all_similar_words = []
+
+    all_analogy_results = []
+
+    model_comparison = []
+
+    for architecture in ["CBOW", "Skip-Gram"]:
+
+        model, training_time = train_model(
+
+            corpus,
+
+            architecture
+
+        )
+
+        vectors = model.wv
+
+        similarity_results = evaluate_similarity(
+
+            vectors,
+
+            architecture
+
+        )
+
+        similar_words = find_similar_words(
+
+            vectors,
+
+            architecture
+
+        )
+
+        analogy_results = evaluate_analogies(
+
+            vectors,
+
+            architecture
+
+        )
+
+        metrics = analogy_metrics(
+
+            analogy_results
+
+        )
+
+        all_similarity_results.extend(
+
+            similarity_results
+
+        )
+
+        all_similar_words.extend(
+
+            similar_words
+
+        )
+
+        all_analogy_results.extend(
+
+            analogy_results
+
+        )
+
+        model_comparison.append({
+
+            "Model": architecture,
+
+            "Vocabulary_Size": len(vectors),
+
+            "Vector_Size": vectors.vector_size,
+
+            "Training_Time_Seconds": training_time,
+
+            **metrics
+
+        })
+
+        visualize_embeddings(
+
+            vectors,
+
+            architecture
+
+        )
+
+        save_model(
+
+            model,
+
+            architecture
+
+        )
+
+        del vectors, model
+
+
+    # 13. Save evaluation reports
+
+    similarity_df = pd.DataFrame(
+
+        all_similarity_results
+
+    )
+
+    similarity_df.to_csv(
+
+        OUTPUT_DIR / "word_similarity.csv",
+
+        index=False
+
+    )
+
+    pd.DataFrame(all_similar_words).to_csv(
+
+        OUTPUT_DIR / "similar_words.csv",
+
+        index=False
+
+    )
+
+    pd.DataFrame(all_analogy_results).to_csv(
+
+        OUTPUT_DIR / "word_analogies.csv",
+
+        index=False
+
+    )
+
+    comparison_df = pd.DataFrame(
+
+        model_comparison
+
+    )
+
+    comparison_df.to_csv(
+
+        OUTPUT_DIR / "model_comparison.csv",
+
+        index=False
+
+    )
+
+    shared_df = pd.DataFrame(
+
+        shared_question_comparison(
+            all_analogy_results
+        )
+
+    )
+
+    shared_df.to_csv(
+
+        OUTPUT_DIR / "shared_analogy_comparison.csv",
+
+        index=False
+
+    )
+
+
+    # 14. Training time comparison
+
+    plt.figure(figsize=(8, 5))
+
+    bars = plt.bar(
+
+        comparison_df["Model"],
+
+        comparison_df["Training_Time_Seconds"]
+
+    )
+
+    plt.bar_label(bars, fmt="%.2f")
+
+    plt.ylabel("Training Time (Seconds)")
+
+    plt.title("CBOW vs Skip-Gram Training Time")
+
+    plt.margins(y=0.2)
+
+    plt.tight_layout()
+
+    plt.savefig(
+
+        OUTPUT_DIR / "training_time_comparison.png",
+
+        dpi=150
+
+    )
+
+    plt.close()
+
+
+    # 15. Analogy accuracy comparison
+
+    plt.figure(figsize=(8, 5))
+
+    plt.bar(
+
+        shared_df["Model"],
+
+        pd.to_numeric(
+            shared_df["Shared_Accuracy"],
+            errors="coerce"
+        ) * 100
+
+    )
+
+    plt.ylabel("Shared Analogy Accuracy (%)")
+
+    plt.ylim(0, 105)
+
+    plt.title("Word2Vec Analogy Accuracy")
+
+    plt.tight_layout()
+
+    plt.savefig(
+
+        OUTPUT_DIR / "analogy_accuracy_comparison.png",
+
+        dpi=150
+
+    )
+
+    plt.close()
+
+
+    # 16. Save experiment summary
+
+    summary = {
+
+        "dataset": "Text8",
+
+        "vector_size": VECTOR_SIZE,
+
+        "window_size": WINDOW_SIZE,
+
+        "min_count": MIN_COUNT,
+
+        "epochs": EPOCHS,
+
+        "negative_samples": NEGATIVE,
+
+        "models": model_comparison
+
+    }
+
+    with open(
+
+        OUTPUT_DIR / "training_summary.json",
+
+        "w",
+
+        encoding="utf-8"
+
+    ) as file:
+
+        json.dump(summary, file, indent=4)
+
+
+    # 17. Display results
+
+    print("\nSemantic Similarity Results")
+
+    print(similarity_df.to_string(index=False))
+
+    print("\nModel Comparison")
+
+    print(comparison_df.to_string(index=False))
+
+    print("\nShared Analogy Comparison")
+
+    print(shared_df.to_string(index=False))
+
+    print("\n" + "=" * 65)
+
+    print("EXPERIMENT 7A COMPLETED")
+
+    print("=" * 65)
+
+    print("Results saved in:", OUTPUT_DIR)
+
+
+if __name__ == "__main__":
+
+    main()
