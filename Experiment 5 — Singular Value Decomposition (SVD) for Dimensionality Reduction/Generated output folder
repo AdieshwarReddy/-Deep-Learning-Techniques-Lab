@@ -1,0 +1,18 @@
+05_SVD_Dimensionality_Reduction/
+├── README.md
+├── SVDDimensionalityReduction.py
+├── OUTPUT.md
+└── outputs/
+    ├── svd_comparison.csv
+    ├── cross_validation_scores.csv
+    ├── svd_accuracy_boxplot.png
+    ├── mean_accuracy_comparison.png
+    ├── singular_values.csv
+    ├── singular_values.png
+    ├── explained_variance.png
+    ├── classification_report.txt
+    ├── confusion_matrix.png
+    ├── reduced_training_dataset.csv
+    ├── svd_2d_visualization.png
+    ├── test_predictions.csv
+    └── final_model_comparison.csv
