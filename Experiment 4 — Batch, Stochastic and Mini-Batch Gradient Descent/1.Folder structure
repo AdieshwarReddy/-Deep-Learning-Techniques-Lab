@@ -1,0 +1,10 @@
+04_Gradient_Descent/
+├── README.md
+├── common.py
+├── BatchGradientDescent.py
+├── StochasticGradientDescent.py
+├── MiniBatchGradientDescent.py
+├── CompareGradientDescent.py
+├── OUTPUT.md
+└── dataset/
+    └── insurance_data.csv
