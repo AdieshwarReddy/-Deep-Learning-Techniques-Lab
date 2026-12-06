@@ -1,0 +1,28 @@
+04_Gradient_Descent/
+├── README.md
+├── common.py
+├── BatchGradientDescent.py
+├── StochasticGradientDescent.py
+├── MiniBatchGradientDescent.py
+├── CompareGradientDescent.py
+├── OUTPUT.md
+├── dataset/
+│   └── insurance_data.csv
+└── outputs/
+    ├── insurance_dataset.png
+    ├── batch_gradient_descent_loss.png
+    ├── stochastic_gradient_descent_loss.png
+    ├── mini_batch_gradient_descent_loss.png
+    ├── batch_gradient_descent_results.json
+    ├── stochastic_gradient_descent_results.json
+    ├── mini_batch_gradient_descent_results.json
+    ├── batch_gradient_descent_report.txt
+    ├── stochastic_gradient_descent_report.txt
+    ├── mini_batch_gradient_descent_report.txt
+    ├── gradient_descent_comparison.csv
+    ├── loss_comparison.png
+    ├── accuracy_comparison.png
+    ├── updates_comparison.png
+    ├── training_time_comparison.png
+    ├── prediction_curves.png
+    └── sample_predictions.csv
