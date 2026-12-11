@@ -1,0 +1,38 @@
+10_CNN_Image_Classification/
+├── README.md
+├── AlexNet.py
+├── GoogLeNet.py
+├── common.py
+├── CompareModels.py
+├── OUTPUT.md
+└── outputs/
+    ├── cifar10_samples.png
+    ├── alexnet/
+    │   ├── model_summary.txt
+    │   ├── training_history.csv
+    │   ├── learning_curves.png
+    │   ├── classification_report.txt
+    │   ├── confusion_matrix.csv
+    │   ├── confusion_matrix.png
+    │   ├── test_predictions.csv
+    │   ├── sample_predictions.png
+    │   ├── results.json
+    │   └── alexnet.keras
+    ├── googlenet/
+    │   ├── model_summary.txt
+    │   ├── training_history.csv
+    │   ├── learning_curves.png
+    │   ├── classification_report.txt
+    │   ├── confusion_matrix.csv
+    │   ├── confusion_matrix.png
+    │   ├── test_predictions.csv
+    │   ├── sample_predictions.png
+    │   ├── results.json
+    │   └── googlenet.keras
+    ├── model_comparison.csv
+    ├── accuracy_comparison.png
+    ├── loss_comparison.png
+    ├── parameter_comparison.png
+    ├── training_time_comparison.png
+    ├── f1_comparison.png
+    └── validation_accuracy_comparison.png
