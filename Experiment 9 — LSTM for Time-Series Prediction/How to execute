@@ -1,0 +1,15 @@
+Step 1: Install dependencies
+pip install tensorflow numpy pandas matplotlib scikit-learn
+
+
+Step 2: Navigate to the experiment folder
+cd 09_LSTM_Time_Series
+
+
+Step 3: Execute the program
+python LSTMAirlinePrediction.py
+
+
+The dataset is downloaded automatically during the first execution. Subsequent executions use the locally saved CSV file.
+
+A GPU is optional for this experiment because the dataset is small.
