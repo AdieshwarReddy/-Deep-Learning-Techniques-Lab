@@ -1,0 +1,241 @@
+## Experiment 10: AlexNet and GoogLeNet
+
+**Q1. What is image classification?**
+
+Ans: Image classification is the process of assigning an image to a predefined category.
+
+**Q2. What is the full form of CNN?**
+
+Ans: Convolutional Neural Network.
+
+**Q3. Why are CNNs suitable for image classification?**
+
+Ans: CNNs learn spatial and hierarchical image features using local connections and shared convolution weights.
+
+**Q4. What is a convolution operation?**
+
+Ans: An operation that applies a filter across an input to extract local features.
+
+**Q5. What is a convolution filter?**
+
+Ans: A trainable matrix of weights used to detect patterns in input data.
+
+**Q6. What is a feature map?**
+
+Ans: An output representation produced by a convolution or another neural network operation.
+
+**Q7. What is stride?**
+
+Ans: The number of positions a convolution filter moves at each step.
+
+**Q8. What is padding?**
+
+Ans: Adding values around input boundaries to control output dimensions and preserve boundary information.
+
+**Q9. What is max pooling?**
+
+Ans: A downsampling operation that selects the maximum value within a local region.
+
+**Q10. What is ReLU?**
+
+Ans: Rectified Linear Unit, defined as max(0, x).
+
+**Q11. What is AlexNet?**
+
+Ans: A deep convolutional neural network introduced in 2012 for large-scale image classification.
+
+**Q12. Who developed AlexNet?**
+
+Ans: Alex Krizhevsky, Ilya Sutskever and Geoffrey Hinton.
+
+**Q13. In which year was AlexNet introduced?**
+
+Ans: 2012.
+
+**Q14. Which competition did AlexNet win?**
+
+Ans: The ImageNet Large Scale Visual Recognition Challenge in 2012.
+
+**Q15. How many learned layers are present in the original AlexNet?**
+
+Ans: Eight learned layers, including five convolutional layers and three fully connected layers.
+
+**Q16. How many convolutional layers are present in AlexNet?**
+
+Ans: Five convolutional layers.
+
+**Q17. How many fully connected layers are present in AlexNet?**
+
+Ans: Three fully connected layers, including the classification output layer.
+
+**Q18. Approximately how many parameters does the original AlexNet contain?**
+
+Ans: Approximately 60 million parameters.
+
+**Q19. Why was AlexNet important in deep learning?**
+
+Ans: It demonstrated the effectiveness of deep CNNs and GPU-based training for large-scale image classification.
+
+**Q20. What activation function is commonly associated with AlexNet?**
+
+Ans: ReLU activation.
+
+**Q21. What is dropout?**
+
+Ans: A regularization technique that randomly removes a proportion of activations during training.
+
+**Q22. What dropout rate is used in the modified AlexNet?**
+
+Ans: 0.5 in its two hidden fully connected layers.
+
+**Q23. What is flattening?**
+
+Ans: Converting multidimensional feature maps into a one-dimensional feature vector.
+
+**Q24. What is a fully connected layer?**
+
+Ans: A neural network layer in which each output unit is connected to every input feature.
+
+**Q25. What is GoogLeNet?**
+
+Ans: A deep convolutional neural network architecture based on Inception modules.
+
+**Q26. Who introduced GoogLeNet?**
+
+Ans: Christian Szegedy and colleagues.
+
+**Q27. In which year was GoogLeNet introduced?**
+
+Ans: 2014.
+
+**Q28. What is another name for GoogLeNet?**
+
+Ans: Inception v1.
+
+**Q29. Which competition did GoogLeNet win?**
+
+Ans: The ImageNet classification challenge in 2014.
+
+**Q30. What is the commonly stated depth of the original GoogLeNet?**
+
+Ans: Twenty-two layers when counting layers with learnable parameters along its main deepest path.
+
+**Q31. What is an Inception module?**
+
+Ans: A neural network module that processes input through parallel convolution and pooling branches.
+
+**Q32. How many Inception modules are used in the original GoogLeNet?**
+
+Ans: Nine Inception modules.
+
+**Q33. How many Inception modules are implemented in this experiment?**
+
+Ans: Nine Inception modules.
+
+**Q34. What are the main branches of an Inception module?**
+
+Ans: A 1x1 convolution branch, a 3x3 convolution branch, a 5x5 convolution branch and a pooling branch, with channel-reduction convolutions where appropriate.
+
+**Q35. What is the purpose of 1x1 convolution?**
+
+Ans: To combine information across channels and optionally reduce channel dimensions.
+
+**Q36. Why are 1x1 convolutions used before larger convolutions?**
+
+Ans: They reduce the number of input channels and therefore reduce computational cost.
+
+**Q37. What is multi-scale feature extraction?**
+
+Ans: Extracting features using operations with different receptive field sizes.
+
+**Q38. What is concatenation in an Inception module?**
+
+Ans: Combining parallel branch feature maps along the channel dimension.
+
+**Q39. What is global average pooling?**
+
+Ans: An operation that calculates the average spatial value of each feature map.
+
+**Q40. Why does GoogLeNet use global average pooling?**
+
+Ans: To summarize feature maps while reducing dependence on large fully connected layers.
+
+**Q41. Approximately how many parameters does the original GoogLeNet contain?**
+
+Ans: Approximately six to seven million parameters, depending on which components are counted.
+
+**Q42. What are auxiliary classifiers in GoogLeNet?**
+
+Ans: Additional intermediate classification heads used during original GoogLeNet training to support gradient propagation and regularization.
+
+**Q43. Are auxiliary classifiers implemented in this experiment?**
+
+Ans: No. They are omitted to simplify the educational implementation.
+
+**Q44. Which dataset is used in this experiment?**
+
+Ans: CIFAR-10.
+
+**Q45. How many images are present in CIFAR-10?**
+
+Ans: 60,000 images.
+
+**Q46. What are the original image dimensions of CIFAR-10?**
+
+Ans: 32 x 32 pixels with three RGB color channels.
+
+**Q47. How many classes are present in CIFAR-10?**
+
+Ans: Ten classes.
+
+**Q48. Name the ten CIFAR-10 classes.**
+
+Ans: Airplane, automobile, bird, cat, deer, dog, frog, horse, ship and truck.
+
+**Q49. Why is image normalization performed?**
+
+Ans: To scale pixel values to a consistent numerical range and improve training stability.
+
+**Q50. What is data augmentation?**
+
+Ans: Generating transformed versions of training images to increase data diversity and improve generalization.
+
+**Q51. Which optimizer is used in this experiment?**
+
+Ans: Adam optimizer.
+
+**Q52. Which loss function is used?**
+
+Ans: Sparse Categorical Crossentropy.
+
+**Q53. Why is Softmax used in the output layer?**
+
+Ans: To convert class logits into probabilities that sum to one.
+
+**Q54. What is classification accuracy?**
+
+Ans: The proportion of correctly classified samples among all evaluated samples.
+
+**Q55. What is a confusion matrix?**
+
+Ans: A matrix showing the relationship between actual class labels and predicted class labels.
+
+**Q56. What is the F1 score?**
+
+Ans: The harmonic mean of precision and recall.
+
+**Q57. What is the main architectural difference between AlexNet and GoogLeNet?**
+
+Ans: AlexNet uses sequential convolutional layers, while GoogLeNet uses parallel Inception modules for multi-scale feature extraction.
+
+**Q58. Does a larger parameter count guarantee higher accuracy?**
+
+Ans: No. Accuracy also depends on architecture, optimization, training data and generalization.
+
+**Q59. Which model is better, AlexNet or GoogLeNet?**
+
+Ans: It depends on the task, implementation, training configuration and evaluation results. The better model must be determined experimentally.
+
+**Q60. What is the main objective of this experiment?**
+
+Ans: To implement and compare AlexNet and GoogLeNet CNN architectures for image classification using CIFAR-10.
