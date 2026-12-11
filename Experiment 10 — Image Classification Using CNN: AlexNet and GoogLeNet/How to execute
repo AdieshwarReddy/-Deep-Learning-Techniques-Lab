@@ -1,0 +1,28 @@
+Step 1: Install dependencies
+pip install tensorflow numpy pandas matplotlib seaborn scikit-learn
+
+
+Step 2: Navigate to the experiment folder
+cd 10_CNN_Image_Classification
+
+
+Step 3: Perform initial execution tests
+python AlexNet.py --epochs 1
+
+python GoogLeNet.py --epochs 1
+
+
+These commands still train on the full training split, but only for one epoch each.
+Step 4: Train AlexNet
+python AlexNet.py
+
+
+Step 5: Train GoogLeNet
+python GoogLeNet.py
+
+
+Step 6: Compare both architectures
+python CompareModels.py
+
+
+Google Colab GPU is recommended. Both architectures are trained from scratch, so CPU training may take considerable time.
