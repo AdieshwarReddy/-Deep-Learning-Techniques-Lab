@@ -1,0 +1,89 @@
+=================================================================
+LSTM AIRLINE PASSENGER PREDICTION
+=================================================================
+
+TensorFlow Version: [Installed version]
+Available GPUs: [Detected GPUs]
+
+Downloading airline dataset...
+
+Dataset Information
+
+       Month  Passengers
+0 1949-01-01         112
+1 1949-02-01         118
+2 1949-03-01         132
+3 1949-04-01         129
+4 1949-05-01         121
+
+Total Observations: 144
+
+Start Date: 1949-01-01 00:00:00
+End Date: 1960-12-01 00:00:00
+
+Dataset Shapes
+
+train X: (88, 12, 1) y: (88,)
+validation X: (22, 12, 1) y: (22,)
+test X: (22, 12, 1) y: (22,)
+
+Model: Sequential
+
+Layer                    Output Shape       Parameters
+-------------------------------------------------------
+LSTM                     (None, 12, 64)         16896
+Dropout                  (None, 12, 64)             0
+LSTM                     (None, 32)             12416
+Dense                    (None, 1)                 33
+-------------------------------------------------------
+
+Total Parameters: 29345
+Trainable Parameters: 29345
+Non-trainable Parameters: 0
+
+Epoch 1/150
+
+loss: [Measured loss]
+mae: [Measured MAE]
+val_loss: [Measured validation loss]
+val_mae: [Measured validation MAE]
+
+...
+
+Training Time: [Measured time]
+
+Test Metrics
+
+MAE: [Measured value]
+MSE: [Measured value]
+RMSE: [Measured value]
+MAPE_Percent: [Measured value]
+R2_Score: [Measured value]
+
+Model Comparison
+
+LSTM           [Measured metrics]
+Naive          [Calculated metrics]
+Seasonal Naive [Calculated metrics]
+
+Future Passenger Forecast
+
+1949-1960 historical data used.
+
+1961-01-01    [Predicted passengers]
+1961-02-01    [Predicted passengers]
+1961-03-01    [Predicted passengers]
+
+...
+
+1961-12-01    [Predicted passengers]
+
+=================================================================
+EXPERIMENT COMPLETED
+=================================================================
+
+Test RMSE: [Measured value]
+Test MAE: [Measured value]
+Test MAPE: [Measured value]
+
+Results saved in: outputs
