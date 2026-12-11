@@ -1,0 +1,241 @@
+## Experiment 9: LSTM Time-Series Prediction
+
+**Q1. What is time-series data?**
+
+Ans: A sequence of observations recorded in chronological order.
+
+**Q2. Give examples of time-series data.**
+
+Ans: Stock prices, monthly sales, temperature measurements, electricity consumption and airline passenger counts.
+
+**Q3. What is time-series forecasting?**
+
+Ans: Predicting future observations using historical sequential data.
+
+**Q4. What is the full form of RNN?**
+
+Ans: Recurrent Neural Network.
+
+**Q5. What is an RNN?**
+
+Ans: A neural network designed to process sequential data using a recurrent hidden state.
+
+**Q6. What is the limitation of traditional RNNs?**
+
+Ans: They may experience vanishing and exploding gradients, making long-term dependencies difficult to learn.
+
+**Q7. What is the full form of LSTM?**
+
+Ans: Long Short-Term Memory.
+
+**Q8. What is LSTM?**
+
+Ans: A specialized recurrent neural network architecture designed to learn long-term dependencies using memory cells and gates.
+
+**Q9. Who introduced LSTM?**
+
+Ans: Sepp Hochreiter and Jurgen Schmidhuber in 1997.
+
+**Q10. Why is LSTM used for time-series forecasting?**
+
+Ans: It can learn sequential relationships and dependencies between historical observations.
+
+**Q11. What are the three main gates in LSTM?**
+
+Ans: Forget gate, input gate and output gate.
+
+**Q12. What is the forget gate?**
+
+Ans: A gate that determines how much previous cell-state information should be retained.
+
+**Q13. What is the input gate?**
+
+Ans: A gate that controls how much new candidate information is added to the cell state.
+
+**Q14. What is the output gate?**
+
+Ans: A gate that controls how much cell-state information contributes to the hidden state.
+
+**Q15. What is the cell state?**
+
+Ans: The internal memory representation that carries information across time steps.
+
+**Q16. What is the hidden state?**
+
+Ans: The output representation produced by the recurrent layer at a particular time step.
+
+**Q17. Which activation function is commonly used in LSTM gates?**
+
+Ans: The sigmoid activation function.
+
+**Q18. Why is sigmoid used in LSTM gates?**
+
+Ans: It produces values between zero and one, allowing gates to regulate information flow.
+
+**Q19. Which activation function generates candidate cell-state values?**
+
+Ans: Hyperbolic tangent, also called tanh.
+
+**Q20. What is the range of tanh?**
+
+Ans: Between minus one and positive one.
+
+**Q21. What is the vanishing gradient problem?**
+
+Ans: A condition in which gradients become extremely small during backpropagation, making earlier parameters difficult to update.
+
+**Q22. How does LSTM address vanishing gradients?**
+
+Ans: Its gated cell-state updates provide paths through which information and gradients can propagate more effectively.
+
+**Q23. What is Backpropagation Through Time?**
+
+Ans: A training technique that computes gradients through the unfolded time steps of a recurrent neural network.
+
+**Q24. Which dataset is used in this experiment?**
+
+Ans: The International Airline Passengers dataset.
+
+**Q25. What is the time period of the dataset?**
+
+Ans: January 1949 to December 1960.
+
+**Q26. How many observations are available?**
+
+Ans: 144 monthly observations.
+
+**Q27. In which units are passenger counts represented?**
+
+Ans: Thousands of passengers.
+
+**Q28. What is trend in time-series data?**
+
+Ans: A long-term increase or decrease in observed values.
+
+**Q29. What is seasonality?**
+
+Ans: A recurring pattern that repeats at regular time intervals.
+
+**Q30. What is the seasonal period of the airline dataset?**
+
+Ans: Twelve months.
+
+**Q31. What is normalization?**
+
+Ans: Transforming numerical values into a specified scale or range.
+
+**Q32. Which normalization technique is used in this experiment?**
+
+Ans: Min-Max normalization.
+
+**Q33. What is the Min-Max normalization formula?**
+
+Ans: (X - Xmin) divided by (Xmax - Xmin) for scaling to the range zero to one.
+
+**Q34. Why should the scaler be fitted only on training data?**
+
+Ans: To prevent information from validation and testing observations from influencing training preprocessing.
+
+**Q35. What is data leakage?**
+
+Ans: The unintended use of information during model development that would not be available at the intended prediction time.
+
+**Q36. What is a sliding window?**
+
+Ans: A technique that uses consecutive historical observations to construct input sequences and prediction targets.
+
+**Q37. What is the look-back period used in this experiment?**
+
+Ans: Twelve months.
+
+**Q38. What is the input shape required by LSTM?**
+
+Ans: A three-dimensional tensor containing samples, time steps and features.
+
+**Q39. What is the input shape of each sequence in this experiment?**
+
+Ans: Twelve time steps and one feature, represented as (12, 1).
+
+**Q40. Why is chronological splitting used?**
+
+Ans: To preserve temporal order and prevent training on observations occurring after the evaluation targets.
+
+**Q41. How many training sequences are generated?**
+
+Ans: 88 training sequences.
+
+**Q42. How many validation and test sequences are generated?**
+
+Ans: 22 validation sequences and 22 test sequences.
+
+**Q43. How many LSTM layers are used in this experiment?**
+
+Ans: Two LSTM layers containing 64 and 32 units respectively.
+
+**Q44. What does return_sequences=True mean?**
+
+Ans: The LSTM layer returns an output representation for every input time step.
+
+**Q45. Why is dropout used?**
+
+Ans: To reduce overfitting by randomly dropping a proportion of activations during training.
+
+**Q46. What dropout rate is used?**
+
+Ans: 0.2, corresponding to 20 percent.
+
+**Q47. Which optimizer is used?**
+
+Ans: Adam optimizer.
+
+**Q48. Which loss function is used?**
+
+Ans: Mean Squared Error.
+
+**Q49. What is early stopping?**
+
+Ans: A technique that stops training when a monitored validation metric fails to improve for a specified number of epochs.
+
+**Q50. What is Mean Absolute Error?**
+
+Ans: The average absolute difference between actual and predicted values.
+
+**Q51. What is Mean Squared Error?**
+
+Ans: The average squared difference between actual and predicted values.
+
+**Q52. What is Root Mean Squared Error?**
+
+Ans: The square root of Mean Squared Error.
+
+**Q53. What is Mean Absolute Percentage Error?**
+
+Ans: The average absolute prediction error relative to actual values, expressed as a percentage.
+
+**Q54. What is R-squared?**
+
+Ans: A regression metric comparing prediction error with the error of a constant-mean predictor.
+
+**Q55. What is a naive forecast?**
+
+Ans: A forecast that uses the immediately preceding observation as the next predicted value.
+
+**Q56. What is a seasonal naive forecast?**
+
+Ans: A forecast that uses the corresponding observation from the previous seasonal period.
+
+**Q57. Why are baseline models required?**
+
+Ans: They help determine whether a complex forecasting model provides meaningful improvement over simpler alternatives.
+
+**Q58. What is recursive forecasting?**
+
+Ans: A forecasting technique that feeds earlier predicted values back into the model to generate subsequent predictions.
+
+**Q59. What is the limitation of recursive forecasting?**
+
+Ans: Prediction errors may accumulate across multiple forecast steps.
+
+**Q60. What is the main objective of this experiment?**
+
+Ans: To implement an LSTM model using historical airline passenger data, evaluate its forecasting performance and generate future monthly passenger predictions.
