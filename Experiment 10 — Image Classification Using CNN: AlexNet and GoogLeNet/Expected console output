@@ -1,0 +1,99 @@
+============================================================
+ALEXNET
+============================================================
+
+TensorFlow Version: [Installed version]
+Available GPUs: [Detected GPUs]
+
+Dataset Information
+
+Training Images: (45000, 32, 32, 3)
+Validation Images: (5000, 32, 32, 3)
+Testing Images: (10000, 32, 32, 3)
+Number of Classes: 10
+
+Model: AlexNet_CIFAR10
+
+Epoch 1/20
+
+accuracy: [Measured accuracy]
+loss: [Measured loss]
+val_accuracy: [Measured validation accuracy]
+val_loss: [Measured validation loss]
+
+...
+
+Final Results
+
+Model: AlexNet
+Parameters: [Calculated parameter count]
+Training_Images: 45000
+Validation_Images: 5000
+Testing_Images: 10000
+Epochs_Completed: [Actual epochs]
+Training_Time_Seconds: [Measured time]
+Test_Accuracy: [Measured accuracy]
+Test_Loss: [Measured loss]
+Macro_Precision: [Measured precision]
+Macro_Recall: [Measured recall]
+Macro_F1: [Measured F1 score]
+
+Results saved in: outputs/alexnet
+
+
+
+============================================================
+GOOGLENET
+============================================================
+
+Dataset Information
+
+Training Images: (45000, 32, 32, 3)
+Validation Images: (5000, 32, 32, 3)
+Testing Images: (10000, 32, 32, 3)
+Number of Classes: 10
+
+Model: GoogLeNet_CIFAR10
+
+Inception Modules:
+
+Inception 3a
+Inception 3b
+Inception 4a
+Inception 4b
+Inception 4c
+Inception 4d
+Inception 4e
+Inception 5a
+Inception 5b
+
+Epoch 1/20
+
+...
+
+Final Results
+
+Model: GoogLeNet
+Parameters: [Calculated parameter count]
+Epochs_Completed: [Actual epochs]
+Training_Time_Seconds: [Measured time]
+Test_Accuracy: [Measured accuracy]
+Test_Loss: [Measured loss]
+Macro_Precision: [Measured precision]
+Macro_Recall: [Measured recall]
+Macro_F1: [Measured F1 score]
+
+Results saved in: outputs/googlenet
+
+
+======================================================================
+ALEXNET VS GOOGLENET
+======================================================================
+
+Model       Parameters   Test_Accuracy   Test_Loss   Macro_F1
+
+AlexNet     [Measured]   [Measured]      [Measured]  [Measured]
+
+GoogLeNet   [Measured]   [Measured]      [Measured]  [Measured]
+
+Comparison reports saved in: outputs
